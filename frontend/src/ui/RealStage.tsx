@@ -13,7 +13,7 @@
 // clips, speaking-compatible clips only while she talks, calm clips while listening, cross-fades between layers, and the
 // next likely clips are prefetched (the backend caches them on disk).
 import { useEffect, useMemo, useRef, useState } from "react";
-import { api, hf, type Clip, type NonVerbal } from "../api";
+import { api, hf, type Clip, type NonVerbal, clipName } from "../api";
 
 export type Phase = "idle" | "listening" | "processing" | "reacting" | "speaking" | "attentive" | "exiting";
 
@@ -217,7 +217,7 @@ export default function RealStage({ figure, nonverbal, turnKey, phase, placeImag
       </div>
       {showLabel && cur && (
         <div className="real-tag">
-          <span className="dim">{lang === "tr" ? "Gözlenen hareket" : "Observed movement"}:</span> {cur.title || cur.tags.join(", ")}
+          <span className="dim">{lang === "tr" ? "Gözlenen hareket" : "Observed movement"}:</span> {clipName(cur, lang as any)}
         </div>
       )}
       <div className="real-name">{npcName}</div>

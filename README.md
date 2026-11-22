@@ -38,6 +38,20 @@ Kendi bilgisayarında çalışan bir strateji laboratuvarı. Higgsfield karakter
 - *The Art of Deception* (Patrick Gooch) bir **roman**. "Kurgu" etiketiyle tutuluyor, kavram kaynağı olarak kullanılmıyor.
 - Her kitap bir kanıt türüyle etiketli: tarihsel strateji, kuramsal çerçeve, deneysel bulgu, uygulayıcı tekniği, spekülatif yorum, kurgu.
 
+## v6.1 — Windows masaüstü uygulaması, tam Türkçe/İngilizce, yeni tanışma senaryoları
+
+**Masaüstü uygulaması (Windows):** Releases sayfasındaki `StratejiMotoru.exe`'yi indir, çift tıkla. Motor uygulamanın içinde çalışır ve arayüz kendi penceresinde açılır (Microsoft Edge'in "uygulama modu": adres çubuğu ve sekme yok, kendi simgesi ve profili). Pencereyi kapatınca motor da durur. Python ya da Node kurmak gerekmez.
+- Veriler: `%LOCALAPPDATA%\StratejiMotoru` (data, .env, books, logs). Eski proje klasöründeki sahnelerini ve anahtarını kullanmak için exe'yi o klasörün içine koy; o zaman oradaki `data` ve `.env` kullanılır.
+- İlk açılışta mikrofon izni sorulur; "İzin ver" de.
+- Exe imzalı değil; Windows "bilinmeyen yayımcı" uyarısı verirse **Ek bilgi → Yine de çalıştır**.
+- Edge bulunmazsa Chrome'da, o da yoksa varsayılan tarayıcıda açılır ve küçük bir kontrol penceresi motoru çalışır tutar.
+- GitHub her derlemede exe'yi bir Windows makinesinde kendi kendine test eder (motor açılıyor mu, arayüz geliyor mu, bir sahne oynanıyor mu, İngilizce ders yükleniyor mu); test geçmezse yayınlanmaz.
+- Kaynak koddan çalıştırmak istersen `Baslat.bat` eskisi gibi çalışır.
+
+**Türkçe / İngilizce:** İlk açılışta dil seçilir; sol alttaki TR / EN ile her an değişir. 56 çekirdek dersin tamamı (açıklama, mekanizma, işaretler, örnekler, karşı hamleler, etik, hatalar, test sorusu ve formüller) İngilizceye çevrildi. Figür adları ve klip hareketleri, teşhis mesajları ve mekân adları da İngilizce görünür. Kitaplardan üretilen bölüm dersleri seçili dilde üretilir.
+
+**18 yeni tanışma senaryosu** (Sosyal Zekâ & Tanışma): sahafta aynı raf, vapurda martılar, müzede, spor salonunda, köpek parkında, pazarda, rötarlı uçuş kapısında, konser çıkışında, düğünde, yemek atölyesinde, yağmurda saçak altında, salsa kursunda; ve "Davet ve ikna" grubu: 'bakarız'ı netleştirmek, ikinci buluşma planını onun rahat edeceği hâle getirmek, kötü ilk izlenimi toparlamak, grup etkinliğine davet, yıllar sonra eski bir arkadaş, "erkek arkadaşım var" dedikten sonra. Hepsi TR/EN. Bazılarında karşındaki kişi gerçekten müsait değildir (gizli); orada doğru sonuç sıcak ve zarif bir çıkıştır. İkna burada iyi bir davet yapmak ve kaygıyı dinlemek demek; bir "hayır"ın arkasından ısrar etmek her senaryoda puan kaybettirir.
+
 ## Android uygulaması (APK)
 
 **Nasıl çalışır:** Motor (senaryolar, AI, figür klipleri, analiz) bilgisayarında çalışmaya devam eder. Android uygulaması aynı arayüzü telefonda tam ekran açar ve WebView'da olmayan iki şeyi ekler: telefonun kendi **sesli okuma** motoru (TextToSpeech) ve **konuşma tanıma** (SpeechRecognizer). API anahtarların telefona gitmez.

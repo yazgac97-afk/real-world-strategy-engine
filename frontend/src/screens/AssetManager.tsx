@@ -1,6 +1,6 @@
 // Higgsfield Asset Manager: figures, every clip (preview, search, classify, reassign), locations and bulk import.
 import { useEffect, useMemo, useState } from "react";
-import { api, hf, L, type ClipItem, type ClipOverview, type Place } from "../api";
+import { api, hf, L, type ClipItem, type ClipOverview, type Place, figLabel, clipName } from "../api";
 import { useApp } from "../App";
 import FiguresPanel from "../ui/FiguresPanel";
 import { Page, Spinner } from "../ui/common";
@@ -62,7 +62,7 @@ export default function AssetManager() {
               <input className="in" style={{ width: 260 }} placeholder={tr ? "Ara: gülümseme, kol, bakış…" : "Search…"} value={q} onChange={(e) => setQ(e.target.value)} />
               <select className="in" style={{ width: 210 }} value={fig ?? ""} onChange={(e) => setFig(e.target.value ? parseInt(e.target.value) : null)}>
                 <option value="">{tr ? "Tüm figürler" : "All figures"}</option>
-                {figs.map((f) => <option key={f.id} value={f.id}>#{f.id} {f.name || f.label} ({f.count})</option>)}
+                {figs.map((f) => <option key={f.id} value={f.id}>#{f.id} {f.name || figLabel(f.label, lang)} ({f.count})</option>)}
               </select>
               <select className="in" style={{ width: 210 }} value={cls} onChange={(e) => setCls(e.target.value)}>
                 <option value="">{tr ? "Tüm sınıflar" : "All classes"}</option>
@@ -79,7 +79,7 @@ export default function AssetManager() {
                     <div key={c.id} className={`card clipcard click ${sel?.id === c.id ? "sel" : ""}`} style={{ opacity: c.usable ? 1 : 0.45, outline: sel?.id === c.id ? "1px solid var(--gold)" : "none" }} onClick={() => setSel(c)}>
                       <video src={hf(c.url) + "#t=1.6"} muted playsInline loop preload="metadata" onMouseEnter={(e) => e.currentTarget.play().catch(() => {})} onMouseLeave={(e) => e.currentTarget.pause()} />
                       <div className="meta">
-                        <div className="row between"><b style={{ fontSize: 12 }}>{c.title || c.key}</b><span className="dim">#{c.fig ?? "?"}</span></div>
+                        <div className="row between"><b style={{ fontSize: 12 }}>{clipName(c, lang)}</b><span className="dim">#{c.fig ?? "?"}</span></div>
                         <div>{c.classes.slice(0, 3).map((k) => <span key={k} className="cls">{tr ? classes[k] || k : k}</span>)}{c.edited && <span className="cls on">✎</span>}</div>
                       </div>
                     </div>
@@ -92,13 +92,13 @@ export default function AssetManager() {
           {sel && (
             <div className="card" style={{ position: "sticky", top: 0, alignSelf: "start" }}>
               <video src={hf(sel.url)} controls autoPlay muted loop playsInline style={{ width: "100%", borderRadius: 8, background: "#bbb" }} />
-              <div className="h3" style={{ marginTop: 8 }}>{sel.title || sel.key}</div>
+              <div className="h3" style={{ marginTop: 8 }}>{clipName(sel, lang)}</div>
               <div className="note" style={{ wordBreak: "break-all" }}>{sel.url}</div>
               <div className="row" style={{ margin: "8px 0" }}>
                 <span className="dim" style={{ fontSize: 12 }}>{tr ? "Figür" : "Figure"}</span>
                 <select className="in" style={{ width: 180 }} value={sel.fig ?? ""} onChange={(e) => save(sel, { fig: e.target.value ? parseInt(e.target.value) : null })}>
                   <option value="">—</option>
-                  {figs.map((f) => <option key={f.id} value={f.id}>#{f.id} {f.name || f.label}</option>)}
+                  {figs.map((f) => <option key={f.id} value={f.id}>#{f.id} {f.name || figLabel(f.label, lang)}</option>)}
                 </select>
                 <label className="dim" style={{ fontSize: 12 }}><input type="checkbox" checked={sel.usable} onChange={(e) => save(sel, { usable: e.target.checked })} /> {tr ? "sahnede kullan" : "use on stage"}</label>
               </div>

@@ -401,3 +401,5 @@ def public_view(s: dict, lang: str = "tr") -> dict:
 from scenarios_connection import CONNECTION_SEEDS  # noqa: E402
 
 SEEDS.extend(CONNECTION_SEEDS)
+from scenarios_approach import APPROACH_SEEDS  # noqa: E402
+SEEDS.extend(APPROACH_SEEDS)

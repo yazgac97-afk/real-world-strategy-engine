@@ -103,7 +103,20 @@ export default function Studio() {
             {!status?.llm && <span className="note">{tr ? "AI bağlı değil: öneriler hazır senaryoların yeniden kurgusudur." : "AI offline: suggestions are recasts of built-in scenarios."}</span>}
           </div>
           {sugErr && <div className="alert" style={{ marginBottom: 12 }}>{sugErr}</div>}
-          {!sugs && !sugBusy && <div className="note">{tr ? "'Senaryo öner'e bas; AI karakterlerine ve mekânlarına göre altı sahne önerir. Birini seçince tek tıkla kurulur ve başlar." : "Press 'Suggest scenarios'."}</div>}
+          {!sugs && !sugBusy && (
+            <div className="empty-hero">
+              <div className="eyebrow">{tr ? "Nasıl çalışır" : "How it works"}</div>
+              <div className="steps3">
+                <div><b>1</b><span>{tr ? "AI, karakterlerine ve mekânlarına bakıp altı sahne önerir." : "The AI looks at your characters and locations and proposes six scenes."}</span></div>
+                <div><b>2</b><span>{tr ? "Birini seçersin; sahne yazılır, oyuncu seçilir, klipler hazırlanır." : "You pick one; the scene is written, cast and its clips prepared."}</span></div>
+                <div><b>3</b><span>{tr ? "Sahne açılır. Konuş ya da yaz; sonunda analizini al." : "The scene opens. Speak or type; get your analysis at the end."}</span></div>
+              </div>
+              <div className="row" style={{ gap: 10, marginTop: 18 }}>
+                <button className="btn primary lg" onClick={suggest}>{tr ? "Senaryo öner" : "Suggest scenarios"}</button>
+                <button className="btn lg" onClick={() => setTab("library")}>{tr ? "Hazır sahnelere bak" : "Browse ready-made scenes"}</button>
+              </div>
+            </div>
+          )}
           <div className="scene-grid">
             {(sugs || []).map((s, i) => {
               const c = castOf(s.cast_id), p = placeOf(s.place_id);

@@ -4,7 +4,7 @@
 //   T · Tactical   — + contextual sidebar: objective & facts, observations, choices, history, dossier, notes
 //   A · Analyst    — + wide sidebar: timeline (replay any decision), decision metrics, probabilities, coach, sources
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { api, hf, L, type Figure, type NonVerbal, type Session } from "../api";
+import { api, hf, L, type Figure, type NonVerbal, type Session, figLabel } from "../api";
 import { useApp } from "../App";
 import { MOOD, nv, OUTCOME, SCORE, t } from "../i18n";
 import { loadVoiceCfg, makeRecognizer, saveVoiceCfg, speakNPC, stopSpeaking, sttSupported } from "../speech";
@@ -230,7 +230,7 @@ export default function Simulation() {
             <select className="in glass figsel" style={{ width: 180 }} value={figure ?? ""} aria-label={tr ? "Bu karakteri oynayan figür" : "Figure playing this character"}
               onChange={async (e) => { const v = e.target.value ? parseInt(e.target.value) : null; try { const r = await api.sessionFigure(s.id, v); setSession(r); setRealFailed(false); setView("real"); if (v) api.figurePin(sc.id.split("~")[0], v).catch(() => {}); } catch (x: any) { setErr(x.message); } }}>
               <option value="">{tr ? "Figür: yok" : "Figure: none"}</option>
-              {figs.map((f) => <option key={f.id} value={f.id}>{(f.name || `#${f.id}`) + " · " + f.label}</option>)}
+              {figs.map((f) => <option key={f.id} value={f.id}>{(f.name || `#${f.id}`) + " · " + figLabel(f.label, lang)}</option>)}
             </select>
           )}
           <button className={`btn sm glass ${subs.on ? "on" : ""}`} onClick={() => setShowSubMenu(!showSubMenu)} aria-expanded={showSubMenu} title={tr ? "Altyazı ayarları" : "Subtitle settings"}>CC</button>

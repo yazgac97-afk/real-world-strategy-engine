@@ -12,13 +12,17 @@ import { Spinner } from "../ui/common";
 type Group = { key: string; tr: string; en: string; ids: string[]; env: string; cat: string; brief: string; noteTr?: string };
 
 const SOCIAL: Group[] = [
-  { key: "first", tr: "İlk tanışmalar", en: "First meetings", ids: ["I3_levent_counter", "I7_terrace_daytime"], env: "street", cat: "I", brief: "A first, unplanned meeting with a woman in daily life in Istanbul." },
+  { key: "first", tr: "İlk tanışmalar", en: "First meetings", ids: ["I3_levent_counter", "I7_terrace_daytime", "I10_ferry", "I19_rainy_awning"], env: "street", cat: "I", brief: "A first, unplanned meeting with a woman in daily life in Istanbul." },
+  { key: "daily", tr: "Gündelik hayatta", en: "Everyday life", ids: ["I13_dog_park", "I14_market", "I15_airport_gate", "I18_cooking_class", "I26_dance_class"], env: "street", cat: "I", brief: "Meeting a woman during an everyday activity (park, market, class, travel) in Istanbul." },
   { key: "cafe", tr: "Kafeler", en: "Cafés", ids: ["I1_moda_queue"], env: "restaurant", cat: "I", brief: "Setting: a café in Istanbul. A natural opening while waiting or sitting nearby." },
-  { key: "book", tr: "Kitapçılar", en: "Bookshops", ids: ["I2_kadikoy_book"], env: "public", cat: "I", brief: "Setting: a bookshop or second-hand bookseller; both reach for books in the same section." },
-  { key: "culture", tr: "Kültür etkinlikleri", en: "Cultural events", ids: ["I6_gallery"], env: "social", cat: "I", brief: "Setting: a gallery opening, concert or theatre foyer in Istanbul." },
+  { key: "book", tr: "Kitapçılar", en: "Bookshops", ids: ["I2_kadikoy_book", "I9_bookshop_shelf"], env: "public", cat: "I", brief: "Setting: a bookshop or second-hand bookseller; both reach for books in the same section." },
+  { key: "culture", tr: "Kültür etkinlikleri", en: "Cultural events", ids: ["I6_gallery", "I11_museum", "I16_concert_exit"], env: "social", cat: "I", brief: "Setting: a gallery opening, concert or theatre foyer in Istanbul." },
+  { key: "invite", tr: "Davet ve ikna", en: "Invitations & persuasion", ids: ["I20_maybe_to_yes", "I21_plan_pitch", "I22_bad_first_impression", "I23_group_invite", "I25_old_friend"], env: "restaurant", cat: "I",
+    brief: "Making a compelling, pressure-free invitation: turning a vague 'maybe' into a concrete plan she freely chooses, adapting the plan to her concerns, or recovering from a bad first impression." },
   { key: "network", tr: "Profesyonel networking", en: "Professional networking", ids: ["H1_networking"], env: "networking", cat: "H", brief: "Setting: a professional networking event; first impression with a senior person." },
-  { key: "group", tr: "Grup sohbetleri", en: "Group conversations", ids: ["I4_party", "I8_birthday_dinner"], env: "social", cat: "I", brief: "Setting: a dinner or party with friends; she is part of a group conversation." },
+  { key: "group", tr: "Grup sohbetleri", en: "Group conversations", ids: ["I4_party", "I8_birthday_dinner", "I17_wedding"], env: "social", cat: "I", brief: "Setting: a dinner or party with friends; she is part of a group conversation." },
   { key: "date", tr: "İlk buluşmalar", en: "First dates", ids: ["I5_first_date"], env: "restaurant", cat: "I", brief: "Setting: a first date that needs to be kept alive naturally." },
+  { key: "signals", tr: "Sinyal okuma (zor)", en: "Reading signals (hard)", ids: ["I12_gym", "I24_has_boyfriend", "I2_kadikoy_book", "I5_first_date"], env: "public", cat: "I", brief: "A meeting where her signals are mixed; she may or may not be open. The skill is reading clusters of signals and either deepening or leaving gracefully." },
   { key: "hard", tr: "Zor konuşmalar", en: "Difficult conversations", ids: ["D1_yesbut", "B1_credit", "A1_neighbor"], env: "workplace", cat: "D", brief: "A difficult conversation that needs calm boundaries and listening." },
 ];
 const BUSINESS: Group[] = [

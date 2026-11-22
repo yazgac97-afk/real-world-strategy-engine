@@ -413,7 +413,7 @@ def explain_turn(s, node, lang):
         tdef = TACTICS[t]
         tactics.append({"id": "tac_" + t, "name": tr(tdef, lang), "counter": tdef["counter_tr"] if lang == "tr" else tdef["counter_en"]})
     concept = deep_content.MOVE_CONCEPT.get(mv)
-    cdeep = deep_content.get(concept) if concept else None
+    cdeep = deep_content.get(concept, lang) if concept else None
     alts = sorted(node["alternatives"], key=lambda r: -r["utility"])
     best = alts[0] if alts else None
     gap = (best["utility"] - node["chosen"]["utility"]) if best else 0
@@ -871,7 +871,7 @@ def _augment(s, a):
     tactics_seen = sorted({t for n in s["tree"] for t in n.get("tactics", [])})
     mech = []
     for t in tactics_seen:
-        d = deep_content.get("tac_" + t)
+        d = deep_content.get("tac_" + t, lang)
         if d:
             mech.append(f"• {d['title']}: {d['why']}\n   {L('Karşı hamle', 'Counter')}: " + " → ".join(d["counter"][:4]))
     sc_scores = s.get("scores") or {}
@@ -898,7 +898,7 @@ def _augment(s, a):
     secs.append({"key": "study", "title": L("13. Çalışma planı", "13. Study plan"),
                  "body": L("Bu senaryodan sonra Akademi'de şu dersleri çalış (zayıf boyutların ve karşılaştığın taktiklere göre):\n",
                            "After this scenario, study these Academy lessons (based on your weakest dimensions and the tactics you met):\n")
-                 + "\n".join(f"• {deep_content.get(x)['title']}" for x in study_ids)})
+                 + "\n".join(f"• {deep_content.title(x, lang)}" for x in study_ids)})
     a["study_ids"] = study_ids
     # 14. what was observed and what else it could mean
     obs = []

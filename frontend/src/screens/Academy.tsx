@@ -59,7 +59,7 @@ function Cards({ cards, lang }: { cards: { front: string; back: string }[]; lang
 function CoreLesson({ id, lang, go }: { id: string; lang: string; go: (s: any, a?: any) => void }) {
   const [d, setD] = useState<any>(null);
   const [tab, setTab] = useState("ders");
-  useEffect(() => { setD(null); setTab("ders"); fetch(`/api/academy/core/${id}`).then((r) => r.json()).then(setD); }, [id]);
+  useEffect(() => { setD(null); setTab("ders"); fetch(`/api/academy/core/${id}?lang=${lang}`).then((r) => r.json()).then(setD); }, [id, lang]);
   if (!d) return <Spinner />;
   const T = (tr: string, en: string) => (lang === "tr" ? tr : en);
   return (

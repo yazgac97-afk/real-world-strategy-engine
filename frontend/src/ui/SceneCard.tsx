@@ -18,7 +18,7 @@ export default function SceneCard({ s, onStart, busy }: { s: ScenarioView; onSta
       <div className="art" style={{ background: ENV_ART[s.environment] || "var(--panel2)" }}>
         {s.media?.place_image && <div className="bgimg" style={{ backgroundImage: `url(${hf(s.media.place_image)})` }} />}
         <div className="shade" />
-        {s.media?.portrait && <div className="face" style={{ backgroundImage: `url(${hf(s.media.portrait)})` }} />}
+        {s.media?.portrait && <div className="face" data-initial={(s.npc?.name || "?").slice(0, 1)}><i style={{ backgroundImage: `url(${hf(s.media.portrait)})` }} /></div>}
         <div className="loc">{loc}</div>
       </div>
       <div className="body">

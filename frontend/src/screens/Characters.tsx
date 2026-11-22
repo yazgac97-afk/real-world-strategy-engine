@@ -1,7 +1,7 @@
 // Character Library: Higgsfield characters (stills) and animated figures (real-person clips), large previews,
 // filters, and a cinematic preview to play movements, hear the assigned voice, edit metadata and assign to a scenario.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { api, hf, L, type Clip, type ScenarioView } from "../api";
+import { api, hf, L, type Clip, type ScenarioView, figLabel, clipName } from "../api";
 import { useApp } from "../App";
 import { browserVoices, speakNPC, stopSpeaking } from "../speech";
 
@@ -88,7 +88,7 @@ function CharCard({ c, onOpen }: { c: any; onOpen: () => void }) {
       </div>
       <div className="b">
         <div className="nm">{c.name}</div>
-        <div className="note">{c.kind === "figure" ? c.label : `${c.age} · ${L(c.desc, lang).slice(0, 60)}`}</div>
+        <div className="note">{c.kind === "figure" ? figLabel(c.label, lang) : `${c.age} · ${L(c.desc, lang).slice(0, 60)}`}</div>
         <div className="note" style={{ marginTop: 6 }}>{c.voice ? `♪ ${c.voice.voice || c.voice.provider}` : (tr ? "ses atanmamış" : "no voice")}{c.scenes?.length ? ` · ${c.scenes.length} ${tr ? "senaryo" : "scenarios"}` : ""}</div>
       </div>
     </div>
@@ -145,7 +145,7 @@ function Preview({ c, onClose }: { c: any; onClose: () => void }) {
           </div>
           <div className="side2">
             <div className="row between"><div><div className="eyebrow">{c.kind === "figure" ? (tr ? "Videolu figür" : "Video figure") : (tr ? "Portre karakter" : "Portrait character")}</div>
-              <div className="h3" style={{ fontSize: 28, margin: "2px 0 0" }}>{meta.name || c.name}</div><div className="note">{c.kind === "figure" ? c.label : L(c.desc, lang)}</div></div>
+              <div className="h3" style={{ fontSize: 28, margin: "2px 0 0" }}>{meta.name || c.name}</div><div className="note">{c.kind === "figure" ? figLabel(c.label, lang) : L(c.desc, lang)}</div></div>
               <button className="btn sm ghost" onClick={onClose} aria-label={tr ? "Kapat" : "Close"}>✕</button></div>
             {c.kind === "figure" && (
               <div>
@@ -155,7 +155,7 @@ function Preview({ c, onClose }: { c: any; onClose: () => void }) {
                   {tags.map((t1) => <span key={t1} className={`cls ${tag === t1 ? "on" : ""}`} onClick={() => setTag(t1)}>{tr ? TAG_TR[t1] || t1 : t1}</span>)}
                 </div>
                 <div style={{ maxHeight: 170, overflow: "auto", border: "1px solid var(--line)", borderRadius: 4 }}>
-                  {shown.map((x) => <div key={x.id} className={`palette it ${cur?.id === x.id ? "sel" : ""}`} style={{ position: "static", display: "flex", justifyContent: "flex-start", textAlign: "left", padding: "6px 10px", background: cur?.id === x.id ? "var(--panel3)" : "transparent", cursor: "pointer", fontSize: 12.5 }} onClick={() => setCur(x)}>▶ {x.title || x.tags.join(", ")}</div>)}
+                  {shown.map((x) => <div key={x.id} className={`palette it ${cur?.id === x.id ? "sel" : ""}`} style={{ position: "static", display: "flex", justifyContent: "flex-start", textAlign: "left", padding: "6px 10px", background: cur?.id === x.id ? "var(--panel3)" : "transparent", cursor: "pointer", fontSize: 12.5 }} onClick={() => setCur(x)}>▶ {clipName(x, lang)}</div>)}
                 </div>
               </div>
             )}

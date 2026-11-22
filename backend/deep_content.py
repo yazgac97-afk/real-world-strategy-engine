@@ -544,8 +544,35 @@ ALIAS = {"pi_anchoring": "bias_anchoring", "pi_relativity": "bias_relativity", "
          "se_framing": "tac_misleading_frame", "as_types": "as_charmer"}
 
 
-def get(cid):
-    return DEEP.get(cid) or DEEP.get(ALIAS.get(cid, ""))
+_EN = None
+
+
+def _en():
+    """English versions of every lesson (deep_content_en.json, same keys and structure)."""
+    global _EN
+    if _EN is None:
+        import json
+        import os
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "deep_content_en.json"), encoding="utf-8") as f:
+                _EN = json.load(f)
+        except Exception:
+            _EN = {}
+    return _EN
+
+
+def get(cid, lang="tr"):
+    key = cid if cid in DEEP else ALIAS.get(cid, "")
+    if key not in DEEP:
+        return None
+    if lang == "en" and key in _en():
+        return _en()[key]
+    return DEEP[key]
+
+
+def title(cid, lang="tr"):
+    d = get(cid, lang)
+    return d["title"] if d else cid
 
 
 # which concept explains which player move (used by the turn coach)

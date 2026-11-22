@@ -63,6 +63,7 @@ export default function App() {
   const [help, setHelp] = useState(false);
   const [dock, setDock] = useState(false);
 
+  const [askLang, setAskLang] = useState<boolean>(() => { try { return localStorage.getItem("rwse.lang") === null; } catch { return false; } });
   const setLang = (l: Lang) => { setLangS(l); lsSet("rwse.lang", l); document.documentElement.lang = l; };
   const setCoach = (b: boolean) => { setCoachS(b); lsSet("rwse.coach", b); };
   const setVoice = (b: boolean) => { setVoiceS(b); lsSet("rwse.voice", b); };
@@ -72,6 +73,11 @@ export default function App() {
   const refreshMedia = useCallback(() => { api.media().then((m) => setManifest(m.manifest || {})).catch(() => {}); }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => { document.documentElement.lang = lang; }, []);
+  // heartbeat: lets the desktop launcher notice when the app window has been closed
+  useEffect(() => {
+    const beat = () => fetch("/api/heartbeat", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).catch(() => {});
+    beat(); const iv = setInterval(beat, 10000); return () => clearInterval(iv);
+  }, []);
 
   useEffect(() => {
     refreshStatus(); refreshMedia();
@@ -87,6 +93,11 @@ export default function App() {
     setScreen(target); setArg(s === "world" ? { tab: "library" } : a ?? null); lsSet("rwse.screen", target === "sim" ? "sim" : target);
     document.querySelector(".main")?.scrollTo({ top: 0 });
   };
+  useEffect(() => {
+    const lbl = { home: tr ? "Başla" : "Start" } as Record<string, string>;
+    const name = lbl[screen] || t(("nav_" + screen) as any, lang) || "";
+    document.title = `${name && !name.startsWith("nav_") ? name + " · " : ""}${tr ? "Strateji Motoru" : "Strategy Engine"}`;
+  }, [screen, lang]);
   // Android app: the hardware back button asks the page first (close an overlay, then return to Start).
   useEffect(() => {
     (window as any).rwseBack = () => {
@@ -125,6 +136,19 @@ export default function App() {
 
   return (
     <AppCtx.Provider value={ctx}>
+      {askLang && (
+        <div className="lang-gate" role="dialog" aria-label="Dil / Language">
+          <div className="box">
+            <div className="mark">Real World <b>Strategy</b> Engine</div>
+            <div className="sub">Dilini seç · Choose your language</div>
+            <div className="opts">
+              <button autoFocus onClick={() => { setLang("tr"); setAskLang(false); }}><b>Türkçe</b><span>Arayüz, karakterler, altyazı ve ses Türkçe</span></button>
+              <button onClick={() => { setLang("en"); setAskLang(false); }}><b>English</b><span>Interface, characters, subtitles and voice in English</span></button>
+            </div>
+            <div className="note">Sonradan sol alttaki TR / EN ile değiştirebilirsin · You can switch any time with TR / EN at the bottom left</div>
+          </div>
+        </div>
+      )}
       <div className={`app ${collapsed ? "collapsed" : ""} ${screen === "sim" ? "in-sim" : ""}`}>
         <aside className="side" aria-label={tr ? "Ana gezinme" : "Main navigation"}>
           <div className="brand">

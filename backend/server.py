@@ -34,8 +34,9 @@ import time  # noqa: E402
 from vocab import BIASES, MOVES, TACTICS, TONES  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "6.0.0"
+VERSION = "6.1.0"
 PORT_IN_USE = [None]
+SERVER = [None]          # the running ThreadingHTTPServer (the desktop launcher stops it on exit)
 STATIC = os.path.join(HERE, "static")
 MEDIA = os.path.join(db.DATA_DIR, "media")
 os.makedirs(MEDIA, exist_ok=True)
@@ -61,6 +62,16 @@ def find_scenario(sid):
 
 
 # ------------------------------------------------------------------ API
+HEARTBEAT = [0.0]
+
+
+@route("POST", r"/api/heartbeat")
+def heartbeat(h, q, b):
+    """The page pings this while it is open; the desktop launcher uses it to know when the app window was closed."""
+    HEARTBEAT[0] = time.time()
+    return {"ok": True}
+
+
 @route("GET", r"/api/status")
 def status(h, q, b):
     n = db.q("SELECT COUNT(*) AS n, COALESCE(SUM(words),0) AS w FROM books", one=True)
@@ -105,13 +116,16 @@ def diagnostics(h, q, b):
     import platform
     cat = clips.catalog()
     figs = clips.figures()
+    lang = q.get("lang", "tr")
+    T = (lambda a, b: a if lang == "tr" else b)
     missing = []
     if not llm.available():
-        missing.append("Anthropic API anahtarı (Ayarlar)")
+        missing.append(T("Anthropic API anahtarı (Ayarlar)", "Anthropic API key (Settings)"))
     if not cat["clips"]:
-        missing.append("Sherlock Gym klip kataloğu bulunamadı (Atölye → Gerçek figürler)")
+        missing.append(T("Sherlock Gym klip kataloğu bulunamadı (Atölye → Gerçek figürler)", "Sherlock Gym clip catalogue not found (Assets → Real figures)"))
     if not any(v for k, v in tts.configured().items() if k != "browser"):
-        missing.append("Sunucu tarafı TTS anahtarı yok — tarayıcı sesi kullanılıyor (Edge'de 'Online (Natural)' sesler önerilir)")
+        missing.append(T("Sunucu tarafı TTS anahtarı yok — tarayıcı sesi kullanılıyor (Edge'de 'Online (Natural)' sesler önerilir)",
+                         "No server-side TTS key — using the browser voice ('Online (Natural)' voices in Edge are recommended)"))
     n = db.q("SELECT COUNT(*) AS n FROM books", one=True)["n"]
     return {
         "version": VERSION, "pid": os.getpid(), "port": PORT_IN_USE[0], "python": platform.python_version(), "os": platform.platform(),
@@ -120,10 +134,10 @@ def diagnostics(h, q, b):
                "last_ok": llm.STATE["last_ok"], "last_err": llm.STATE["last_err"], "last_err_kind": llm.STATE["last_err_kind"],
                "last_err_at": llm.STATE["last_err_at"], "last_latency_ms": llm.STATE["last_latency_ms"], "calls": llm.STATE["calls"], "fails": llm.STATE["fails"]},
         "tts": {"configured": tts.configured(), "provider": tts.settings()["provider"], **tts.STATE},
-        "stt": "Tarayıcının Web Speech API'si (Chrome/Edge). Durum tarayıcı tarafında ölçülür.",
+        "stt": T("Tarayıcının Web Speech API'si (Chrome/Edge). Durum tarayıcı tarafında ölçülür.", "The browser's Web Speech API (Chrome/Edge). Status is measured in the browser."),
         "clips": {"total": len(cat["clips"]), "usable": sum(1 for c in cat["clips"] if c["usable"]), "figures": len(figs),
                   "files": cat["hits"], "dirs": cat["dirs"], "at": cat.get("at")},
-        "characters": len(CAST.cast()), "places": [p["name"]["tr"] for p in CAST.places()],
+        "characters": len(CAST.cast()), "places": [p["name"].get(lang) or p["name"]["tr"] for p in CAST.places()],
         "books": n, "chunks": retrieval.index().N, "scenarios": len(SC.SEEDS), "generated": len(generated()),
         "missing": missing, "errors_tail": llm.recent_errors(5),
     }
@@ -259,7 +273,7 @@ def practice(h, q, b, cid):
     if not hits:
         stem = cid.split("_")[0]
         hits = [sc for sc in SC.SEEDS if any(c.startswith(stem + "_") for c in (sc.get("concepts") or []))]
-    lesson = deep_content.get(cid)
+    lesson = deep_content.get(cid, lang)
     title = (lesson or {}).get("title") if lesson else cid
     if isinstance(title, dict):
         title = title.get(lang)
@@ -642,7 +656,7 @@ def academy(h, q, b):
 
 @route("GET", r"/api/academy/core/(?P<cid>[\w]+)")
 def academy_core(h, q, b, cid):
-    return lessons.core(cid)
+    return lessons.core(cid, q.get("lang", "tr"))
 
 
 @route("GET", r"/api/academy/lesson/(?P<cid>\d+)")
@@ -707,7 +721,7 @@ def media_manifest(h, q, b):
 
 @route("POST", r"/api/config")
 def config(h, q, b):
-    p = os.path.join(HERE, "..", ".env")
+    p = os.path.join(llm.ROOT, ".env")
     lines = open(p, encoding="utf-8").read().splitlines() if os.path.exists(p) else []
     kv = dict(l.split("=", 1) for l in lines if "=" in l and not l.startswith("#"))
     if b.get("api_key"):
@@ -912,7 +926,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def seed_books():
     """First run: ingest any EPUBs placed in ./books."""
-    folder = os.path.join(HERE, "..", "books")
+    folder = os.path.join(llm.ROOT, "books")
     if not os.path.isdir(folder):
         return
     have = {r["filename"] for r in db.q("SELECT filename FROM books")}
@@ -1007,6 +1021,7 @@ def main():
                 print("  UYARI:", str(e)[:300])
     threading.Thread(target=_check_key, daemon=True).start()
     srv = _bind(port)
+    SERVER[0] = srv
     port = srv.server_address[1]
     PORT_IN_USE[0] = port
     url = f"http://127.0.0.1:{port}/"

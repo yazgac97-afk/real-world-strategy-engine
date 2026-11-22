@@ -1,0 +1,1975 @@
+{
+"tac_false_deadline": {
+"title": "False urgency / artificial deadline",
+"what": "The other side pushes you to decide without thinking by creating time pressure that is not real or is flexible: 'The offer is good for 10 minutes', 'If it isn't signed today the price changes', 'Other buyers are waiting'.",
+"why": "Time pressure narrows cognitive resources: weighing alternatives, asking for evidence and consulting others get skipped. Ariely's experiments in 'Keeping Doors Open' show how sensitive people are to the chance of an option disappearing; a closing door becomes attractive regardless of its value. Hadnagy's scarcity principle presses the same button: we want what is 'limited'. For the seller, urgency reduces the time you have to research your BATNA (your alternative) to zero.",
+"signs": [
+"The reason for the deadline is not concrete ('that's the market', 'management wants it')",
+"The offer is still on the table after the deadline passes",
+"Time pressure arrives together with a nameless crowd ('there are other sellers')",
+"The subject changes when you ask for evidence",
+"No concession is offered instead of giving you time: the side that is really in a hurry usually concedes"
+],
+"examples": [
+"Everyday: 'This promotion ends at midnight' — the next day the same promotion has been 'extended'.",
+"Work: A supplier says 'the price increase starts tomorrow, order today'; there is no written notice of any price increase under the contract.",
+"Finance: In a block trade the other trader says 'the offer is good for 10 minutes, other sellers are lined up'. In reality an end investor is already waiting behind him and he is in more of a hurry to offload the book than you are."
+],
+"counter": [
+"Test the deadline: 'Where does this deadline come from? Can you send it in writing?'",
+"Set your own timeline: 'I'll come back after talking to my client within 30 minutes.' This takes control back.",
+"Stay silent or ask for a short break; real urgency makes the other side talk.",
+"Prepare your BATNA in advance so you know what you lose 'if the door closes'.",
+"If the offer still stands after the deadline, record that as evidence and reopen the price."
+],
+"ethics": "If your side has a real deadline, stating it openly with its reason is legitimate. A made-up deadline damages trust permanently (Ariely, 'The Cycle of Distrust').",
+"mistakes": [
+"Treating the urgency as a personal attack and getting harsh",
+"Accepting the deadline up front without testing it",
+"Calling the other side a 'liar' — just ask for evidence, don't label"
+],
+"quiz": {
+"q": "The other side said 'the offer is good for 10 minutes'. What is the first and lowest-risk move?",
+"options": [
+"Accept immediately",
+"Ask for the source of the deadline and a written confirmation",
+"Tell them harshly that they are lying",
+"Close the topic entirely"
+],
+"a": 1,
+"why": "Asking for evidence gains information, is reversible and does not damage the relationship. Accepting is irreversible; accusing raises the risk of escalation."
+},
+"formula": "\\text{odds}_{after} = \\text{odds}_{before} \\times LR,\\quad LR=\\frac{P(\\text{offer survives the deadline}\\mid \\text{fake})}{P(\\text{offer survives the deadline}\\mid \\text{real})}"
+},
+"tac_authority_claim": {
+"title": "Claimed authority",
+"what": "Someone demands compliance on the basis of authority they do not have or that cannot be verified: 'I'm calling from central IT', 'The general manager approved it', 'It's required by regulation'.",
+"why": "Authority lets people hand off the burden of deciding: 'If someone in charge says so, it must be right.' Hadnagy describes authority as one of the strongest influence principles in social engineering; a uniform, a title, jargon and a confident tone can create credibility on their own. Fake authority is usually combined with urgency so there is no time left to verify.",
+"signs": [
+"The way to verify the authority is closed to you ('you can't call me back')",
+"Heavy jargon and name-dropping but no concrete identity details",
+"A request outside procedure (a code, a password, redirecting a payment)",
+"The tone hardens or turns threatening when questioned ('it will be your responsibility')"
+],
+"examples": [
+"Everyday: 'I'm calling from your bank's security unit, your card is about to be blocked.'",
+"Work: An email asks for an urgent wire transfer in the general manager's name; the signature and wording are slightly off.",
+"Finance: 'We're calling from market surveillance, share your order book now.'"
+],
+"counter": [
+"Verify identity through an independent channel: call back on the number in the official directory.",
+"Ask about the procedure: 'Which ticket number was this request opened under?'",
+"Set a rule for sensitive information: codes, passwords and payment details are never given over the phone.",
+"If the pressure rises, end the call politely: 'I'll get back to you through my own channel.'"
+],
+"ethics": "If you have real authority, showing it is legitimate. Exaggerating or imitating authority is unethical and carries legal risk.",
+"mistakes": [
+"Taking a polite, confident voice as proof of authority",
+"Verifying through the number the caller gave you"
+],
+"quiz": {
+"q": "Someone claiming to be 'IT security' asks for the code that just arrived on your phone. Which is right?",
+"options": [
+"Give half the code",
+"Call back on the number the caller gave",
+"Call IT on the number in the official directory to verify, and do not give the code",
+"Send the code by email"
+],
+"a": 2,
+"why": "Verification must happen through an independent channel the caller does not control. One-time codes are never shared under any circumstances."
+},
+"formula": null
+},
+"tac_social_proof_claim": {
+"title": "Claimed social proof",
+"what": "Steering you with a nameless crowd: 'Everyone accepted these terms', 'The market is at this level', 'Our other clients had no problem'.",
+"why": "Under uncertainty people use other people's behaviour as information. Thaler and Sunstein describe both the information effect and peer pressure in 'Following the Herd'; people may conform even to arbitrary group judgements. Hadnagy also lists 'consensus/social proof' among the tools of influence. The problem: who 'everyone' is usually cannot be verified.",
+"signs": [
+"No concrete names, dates or data",
+"Reference to the crowd arrives together with urgency",
+"The fact that your particular situation differs from 'everyone' is brushed aside"
+],
+"examples": [
+"Everyday: 'Three other people are looking at this flat.'",
+"Work: 'Other institutions work at this commission.'",
+"Finance: 'Other sellers closed at this level too.'"
+],
+"counter": [
+"Make the crowd concrete: 'Who, when, on what terms?'",
+"Bring your own data: your own past trades, your own market observation.",
+"Make the difference visible with the question: 'Why should my situation be the same?'"
+],
+"ethics": "Real, verifiable references (with permission to name them) are legitimate social proof; an invented crowd is not.",
+"mistakes": [
+"Taking a nameless crowd for data",
+"Arguing without pushing the other side to provide evidence"
+],
+"quiz": {
+"q": "What is the strongest answer to the claim 'everyone is closing at this level'?",
+"options": [
+"Fine, I'll close too",
+"Who closed, when and in what size? Can I see a concrete example?",
+"You're lying",
+"Hang up silently"
+],
+"a": 1,
+"why": "A question that asks for specifics tests the claim and gains information."
+},
+"formula": null
+},
+"tac_guilt_trip": {
+"title": "Guilt pressure",
+"what": "The other side uses your conscience as leverage: 'After everything I've done for you', 'If you don't help, it's on you'.",
+"why": "Guilt triggers the urge to protect the relationship; people may make disproportionate concessions to reduce it. Berne's games 'Look How Hard I've Tried' and 'See What You Made Me Do' describe patterns in which responsibility is shifted onto the other person and the consequences of one's own behaviour are billed to someone else.",
+"signs": [
+"Past favours are brought up during a negotiation",
+"Responsibility for the outcome is placed on you",
+"Emotional intensity grows as the request grows"
+],
+"examples": [
+"Everyday: 'Look at everything I've done for you, and you can't do this one small thing?'",
+"Work: A teammate tries to hand his work to you every week and, when you refuse, says 'I'm in a tough spot, you know that'.",
+"Finance: A client asks for an off-policy discount by saying 'I've been with you for years'."
+],
+"counter": [
+"Acknowledge the feeling: 'I can see you're in a tough spot.'",
+"Separate the responsibility: 'The solution is in your hands. I can help with this much.'",
+"Judge the request on its own merits; keep past favours as a separate account.",
+"Repeat your boundary if needed. Stay calm with Verbal Judo's approach of 'taking criticism with dignity'."
+],
+"ethics": "Voicing a real need is not manipulation. Using guilt as leverage wears the relationship down over time.",
+"mistakes": [
+"Making a big concession to reduce guilt",
+"Belittling the other person's feeling"
+],
+"quiz": {
+"q": "Your teammate said 'If you don't help, the report won't make it, and that will be on you.' The best answer?",
+"options": [
+"Take over the report entirely",
+"'You're in a tough spot, I get it. The report is yours; I can look at the template with you for 30 minutes.'",
+"'That's not my problem'",
+"Complain to the manager"
+],
+"a": 1,
+"why": "Empathy + separating responsibility + limited, concrete help: the boundary and the relationship are both protected."
+},
+"formula": null
+},
+"tac_extreme_anchor": {
+"title": "Extreme anchor",
+"what": "Putting an unrealistic number on the table at the start of a negotiation so that the whole conversation is shaped around it.",
+"why": "In the second chapter of his book Ariely describes the experiment in which people thought about the last two digits of their social security number and then priced products: even a random number influenced the later valuation, and people stayed 'consistent' with their first anchor ('arbitrary coherence'). Nudge also counts anchoring among the basic heuristics. In a negotiation the first number builds the other side's sense of what is 'reasonable' around itself.",
+"signs": [
+"The first number is not supported by any market data",
+"The number is very extreme but stated with great confidence",
+"Later concessions are presented as 'big favours'"
+],
+"examples": [
+"Everyday: A price far above the market for a used car, followed by 'I'll bring it down for you'.",
+"Work: A CFO says '40k, that's the budget' for a consulting job worth twice that on the market.",
+"Finance: The other side opening a block trade at a 6% discount."
+],
+"counter": [
+"Don't take the anchor seriously and don't negotiate on top of it: 'That number isn't one we can work with.'",
+"Put down your own reasoned anchor: data, comparables, cost.",
+"Ask for an objective criterion: 'Which comparable is it based on?'",
+"If you make the first offer, make it reasoned and ambitious."
+],
+"ethics": "Opening your own position strongly with reasons is legitimate. Knowingly setting a misleading anchor eats away at trust.",
+"mistakes": [
+"Using the extreme anchor as the starting point for splitting the difference",
+"Only objecting without putting down a counter-anchor"
+],
+"quiz": {
+"q": "The other side opened with an extreme anchor. Which breaks the anchoring effect best?",
+"options": [
+"Propose the midpoint",
+"Put down your own reasoned number and comparables",
+"Accept immediately",
+"Ignore the number and chat"
+],
+"a": 1,
+"why": "Meeting in the middle legitimises the extreme anchor. A reasoned counter-anchor changes the reference point."
+},
+"formula": null
+},
+"tac_info_withholding": {
+"title": "Withholding information / information asymmetry",
+"what": "The other side gains an advantage by hiding information that would affect your decision (their own urgency, their alternatives, their costs).",
+"why": "In 'The Use of Spies' Sun Tzu says the outcome is decided by information before any conflict. In a negotiation the side with an information gap under- or over-estimates its own value. Hadnagy's elicitation technique is a way of filling that gap through natural conversation; the same technique can also be used against you.",
+"signs": [
+"Questions about their own timeline or pressure are deflected",
+"They keep asking questions and never give information",
+"Vague phrases such as 'we can be flexible' instead of concrete numbers"
+],
+"examples": [
+"Work: The CFO never mentions the Q1 target",
+"Finance: The trader hides that there is an end investor behind him",
+"Everyday: The seller doesn't mention the product's defect"
+],
+"counter": [
+"Ask open questions: 'What does your timeline look like? What happens if this is delayed?'",
+"Test your assumptions out loud: 'As I understand it, you're not the one in a hurry?'",
+"Build reciprocity: give a small piece of information and ask for information in return.",
+"Protect your own sensitive information (your walk-away point)."
+],
+"ethics": "Keeping your own walk-away point to yourself is legitimate. Lying or giving false information is not.",
+"mistakes": [
+"Revealing your walk-away point in order to get information",
+"Treating silence as a gap and filling it with talk"
+],
+"quiz": {
+"q": "What is the cheapest way to reduce information asymmetry?",
+"options": [
+"Tell them your walk-away point",
+"Ask open questions and observe the answers",
+"Threaten",
+"Make an offer immediately"
+],
+"a": 1,
+"why": "Questions gain information (high information gain) and are reversible."
+},
+"formula": null
+},
+"tac_misleading_frame": {
+"title": "Misleading frame",
+"what": "The same information is presented in a way that pushes you toward a particular decision: '90% success' and '10% failure' are the same thing but feel different.",
+"why": "Nudge describes the framing effect among the basic biases; Hadnagy shows in 'Altering Reality: Framing' how a frame steers interpretation. The Economist example in Ariely's chapter on relativity is a classic frame game: print-only and print + web subscriptions cost the same ($125). That 'decoy' option, which nobody chose, made the expensive package look attractive.",
+"signs": [
+"One of the options is so bad nobody would pick it (a decoy)",
+"Only gains or only losses are emphasised",
+"The point of comparison has been placed somewhere that does not suit you"
+],
+"examples": [
+"Everyday: 'If you don't buy this month you'll lose 1,000 TL' instead of 'buy this month and gain 1,000 TL'",
+"Work: Selin framing your analysis as 'team work'",
+"Finance: A product presented only with its best-case return"
+],
+"counter": [
+"Name the frame: 'Let's say it from the loss side too.'",
+"Restate the same data in the opposite frame.",
+"Change the comparison set: add your own alternatives.",
+"Remove decoy options from the list and evaluate again."
+],
+"ethics": "Presenting information in an understandable frame is communication. Deliberately misleading is manipulation.",
+"mistakes": [
+"Arguing while staying inside the frame",
+"Not noticing the decoy option"
+],
+"quiz": {
+"q": "In the Economist example, what was the role of the print-only subscription?",
+"options": [
+"It was the best-selling option",
+"It was a decoy that made the expensive package look attractive",
+"It was cheaper than the web subscription",
+"It had no effect"
+],
+"a": 1,
+"why": "Print-only and print + web cost the same. So print-only on its own looked like a 'bad deal' and pushed the package forward."
+},
+"formula": null
+},
+"tac_flattery": {
+"title": "Flattery",
+"what": "Excessive praise, or praise with suspicious timing, meant to influence your decision.",
+"why": "In 'How Flatterers Should Be Avoided' Machiavelli explains how flattery stops a ruler from seeing the truth. Greene's 'Charmer' type also lowers defences by giving all attention to the other person. According to Hadnagy, the liking principle makes us say 'yes' more easily to people we like.",
+"signs": [
+"The compliment comes right before a request",
+"It is general, not concrete ('you're so clever')",
+"The praise increases when you criticise or ask a question"
+],
+"examples": [
+"Everyday: A salesperson saying 'that really suits you'",
+"Work: 'Someone like you will definitely solve this' right before a request",
+"Finance: 'A sophisticated investor like you will understand this product immediately'"
+],
+"counter": [
+"Say thank you and keep the decision separate: 'Thanks. Now let's look at the numbers.'",
+"Make it concrete: 'Which part did you like?'",
+"Wait 30 seconds after the compliment before deciding."
+],
+"ethics": "Sincere, concrete appreciation strengthens a relationship. Instrumental flattery destroys trust once it is noticed.",
+"mistakes": [
+"Giving a concession in return for a compliment",
+"Treating every compliment as manipulation and being rude"
+],
+"quiz": {
+"q": "What is the best response to a general compliment that comes right before a request?",
+"options": [
+"Accept the request immediately",
+"Say thank you and judge the request on its own merits",
+"Scold the person",
+"Compliment them back"
+],
+"a": 1,
+"why": "Accepting the compliment but separating the decision from it protects both courtesy and independence."
+},
+"formula": null
+},
+"tac_intimidation": {
+"title": "Intimidation",
+"what": "Getting compliance by raising the voice, closing the distance, threatening or implying physical superiority.",
+"why": "A threat pushes the other person into 'fight or flight'; Ariely's chapter on 'The Influence of Arousal' shows that emotionally aroused people predict their own behaviour badly. Verbal Judo's approach, born on the street, sees strength not in hitting back but in managing tension.",
+"signs": [
+"Closing the distance, a pointed finger, a fixed stare",
+"The topic shifts from the object (the car, the report) to the person",
+"Ultimatums that offer no options"
+],
+"examples": [
+"Street: A man with clenched fists in a parking argument",
+"Work: In a meeting, 'you're early in your career, don't make this a problem'",
+"Finance: 'If you go elsewhere you'll never see this business again'"
+],
+"counter": [
+"Safety first: keep your distance and know your way out.",
+"Lower your voice, speak slowly, keep your hands visible.",
+"Name the feeling and ask about the need (LEAPS): 'You seem in a hurry, what do you need?'",
+"Offer options (Five-Step Hard Style): 'I can move the car right away; if you take two steps back I can get out easily.'",
+"If the danger continues, move away and call for help (112 in Turkey)."
+],
+"ethics": "Protecting yourself is always legitimate. Counter-intimidation usually speeds up escalation.",
+"mistakes": [
+"Answering intimidation with harshness",
+"Risking your safety in order to be right"
+],
+"quiz": {
+"q": "An aggressive person is closing the distance. What is the first priority?",
+"options": [
+"Prove you are right",
+"Keep your distance and speak calmly and slowly",
+"Raise your voice even more",
+"Turn your back and keep arguing"
+],
+"a": 1,
+"why": "Safety comes first. A calm voice and distance lower the chance of escalation."
+},
+"formula": null
+},
+"tac_reciprocity_trap": {
+"title": "Reciprocity trap",
+"what": "A small favour followed by a request for a disproportionately large concession in return.",
+"why": "Hadnagy describes reciprocity as a tool often used in business: a salesperson pays for a meal and then asks for a concession in the contract, and the client feels obliged to give it. Ariely's chapter on social and market norms shows how the norm a relationship runs on changes behaviour.",
+"signs": [
+"An unrequested gift or favour",
+"A big request arriving quickly after the favour",
+"The reminder 'I did this for you, remember'"
+],
+"examples": [
+"Everyday: Giving a free sample and then saying 'at least buy one pack'",
+"Work: Asking for a contract discount after a dinner invitation",
+"Finance: Sharing a small piece of information and asking for a big position detail in return"
+],
+"counter": [
+"Keep the favour and the request in separate accounts.",
+"Price the exchange openly: 'What do we get in return for this concession?'",
+"Politely decline a gift you don't want, or return it with something small right away."
+],
+"ethics": "Reciprocity is the basis of healthy relationships; the trap is in the disproportion and the hidden expectation.",
+"mistakes": [
+"Answering a small favour with a big concession",
+"Meeting every favour with suspicion and cooling the relationship"
+],
+"quiz": {
+"q": "After paying for lunch, the other side asked for a price discount. The best answer?",
+"options": [
+"Give the discount, to be polite",
+"'Thanks for lunch. Let's discuss the price separately: could you increase the volume in exchange for a discount?'",
+"Pay back the cost of the lunch",
+"End the meeting"
+],
+"a": 1,
+"why": "Thanks + a separate account + a mutual exchange: the trap is neutralised and the relationship is kept."
+},
+"formula": null
+},
+"tac_nibbling": {
+"title": "Last-minute small requests (nibbling)",
+"what": "Adding small requests just as the deal is about to close ('let's also add this') that become valuable once they pile up.",
+"why": "A side close to a deal does not want to lose the effort it has invested; a small request looks 'not worth breaking the deal over'. Ariely's chapter on zero price describes the disproportionate pull of 'free' extras: an extra that looks 'free' makes the real cost easy to miss.",
+"signs": [
+"The requests come after the price has been agreed",
+"Each request is small but they keep coming",
+"A tone of 'this much won't be a problem, right?'"
+],
+"examples": [
+"Everyday: When buying a car, at the last moment 'include the floor mats and the first service'",
+"Work: 'Make delivery a week earlier, and let's add reporting'",
+"Finance: As the trade closes, 'you cover the settlement costs too'"
+],
+"counter": [
+"Ask for something in return for every extra request: 'If we add this, the price becomes X.'",
+"Close the package: 'This is the package we discussed; extras are a new conversation.'",
+"Put your own complete list on the table from the start."
+],
+"ethics": "Stating all your needs up front is honest negotiation.",
+"mistakes": [
+"Saying 'fine' to everything out of fatigue"
+],
+"quiz": {
+"q": "After the price was agreed, the other side asked for a free extra service. The right move?",
+"options": [
+"Give it for free",
+"Ask for something in return or say the package is closed",
+"Cancel the deal",
+"Accept silently"
+],
+"a": 1,
+"why": "Concessions given for nothing invite more requests."
+},
+"formula": null
+},
+"tac_game_yes_but": {
+"title": "Game: 'Why Don't You — Yes, But'",
+"what": "Someone describes a problem, you suggest a solution, and they reject each one with 'yes, but…'. In the end it is 'proven' that nobody can help.",
+"why": "According to Berne, in this game the visible transaction (an adult asking for advice) differs from the hidden one (a message from the child ego state: 'nobody can save me'). The payoff is escaping responsibility and showing the helpers to be inadequate. The game lasts as long as solutions keep coming.",
+"signs": [
+"Every suggestion is immediately rejected with 'yes, but'",
+"The owner of the problem has no solution ideas of their own",
+"You feel tired and useless after the conversation"
+],
+"examples": [
+"Work: Burak's weekly complaint about the report",
+"Everyday: A friend who objects to every piece of advice",
+"Finance: A client who rejects every structure as 'yes, but risky' and offers no alternative"
+],
+"counter": [
+"Stop suggesting solutions.",
+"Hand the responsibility back: 'What are you thinking of doing?'",
+"Speak from the adult ego state: concrete, short, calm.",
+"Offer limited, concrete help: 'I can look at it with you for 30 minutes.'"
+],
+"ethics": "Someone who really wants help is open to trying at least one suggestion. Recognising the game is not for blaming the person but for leaving an unproductive loop.",
+"mistakes": [
+"Thinking the game will end if you find a better solution",
+"Labelling the person: 'you're playing a game'"
+],
+"quiz": {
+"q": "What is the most effective way to end the 'Yes, But' game?",
+"options": [
+"Find more creative solutions",
+"Hand back the responsibility: 'What are you thinking of doing?'",
+"Get angry",
+"Take it to the manager"
+],
+"a": 1,
+"why": "The game continues while solutions are offered. The question returns the responsibility to its owner."
+},
+"formula": null
+},
+"tac_game_kick_me": {
+"title": "Game: 'Kick Me'",
+"what": "A person behaves in a way that provokes rejection or punishment and then complains 'why does this always happen to me'.",
+"why": "According to Berne, the payoff is confirming the script 'everyone is against me'. The person who punishes completes the game.",
+"signs": [
+"Repeated provocative behaviour",
+"A victim role after the punishment",
+"Feedback is taken personally"
+],
+"examples": [
+"Work: Always arriving late to meetings and then saying 'you always target me'",
+"Everyday: Constantly asking to borrow money and sulking when refused"
+],
+"counter": [
+"Don't step into the punisher role.",
+"Describe the behaviour, not the person: 'You came 15 minutes late to the last three meetings.'",
+"State the expectation and the consequence clearly but calmly."
+],
+"ethics": "Holding someone accountable is legitimate; humiliating them feeds the game.",
+"mistakes": [
+"Punishing in anger",
+"Attacking the personality"
+],
+"quiz": {
+"q": "In the 'Kick Me' game, what role are you being given?",
+"options": [
+"Rescuer",
+"Punisher",
+"Spectator",
+"Referee"
+],
+"a": 1,
+"why": "The game is completed when the punisher role is played. Refusing that role breaks the loop."
+},
+"formula": null
+},
+"tac_game_nigysob": {
+"title": "Game: 'Now I've Got You'",
+"what": "The other side waits for a small mistake and then uses it to justify disproportionate anger or punishment.",
+"why": "According to Berne, it is the release of stored-up anger with a 'legitimate' excuse. The mistake is small, the reaction is big.",
+"signs": [
+"A disproportionate reaction to a small mistake",
+"An 'Aha! I knew it!' tone",
+"Old mistakes being listed"
+],
+"examples": [
+"Work: A whole piece of work torn apart because of a single typo in the report",
+"Finance: The whole relationship questioned over a small reconciliation difference"
+],
+"counter": [
+"Acknowledge your small mistake quickly and calmly.",
+"Don't join in the disproportionate anger; bring the topic to a concrete fix.",
+"If needed, talk about the pattern later, at a calm moment."
+],
+"ethics": "Admitting a mistake shows strength; getting defensive prolongs the game.",
+"mistakes": [
+"Launching into long defences",
+"Counter-attacking"
+],
+"quiz": {
+"q": "You met disproportionate anger over a small mistake of yours. The best response?",
+"options": [
+"Give a long defence",
+"Briefly acknowledge the mistake and propose the fix",
+"List their mistakes",
+"Leave the room"
+],
+"a": 1,
+"why": "A short acknowledgement + a fix gives the game no fuel."
+},
+"formula": null
+},
+"tac_credit_taking": {
+"title": "Taking credit",
+"what": "Someone else presents your work as their own.",
+"why": "In settings with a power asymmetry it is a cheap, high-return status move. Machiavelli's discussion of fear and love works both ways here: a public confrontation corners the other side and breeds hatred, while not reacting at all risks being 'despised'. Sun Tzu's 'Attack by Stratagem' says the best victory is the one won without conflict.",
+"signs": [
+"'As a team' language that erases the individual contribution",
+"Your name missing from key files",
+"Not being given the floor in meetings"
+],
+"examples": [
+"Work: Selin presenting your liquidity analysis as her own work",
+"Finance: A structure you built being reported to management as someone else's 'deal'"
+],
+"counter": [
+"Talk in private, with evidence: file history, emails.",
+"Offer a face-saving path: 'Let's do the next presentation together; I'll walk through the analysis.'",
+"Make visibility structural: put your name on files, CC the manager on interim updates.",
+"If needed, take it to the formal channel, but try the private one first."
+],
+"ethics": "Making your own contribution visible is legitimate. Humiliating the other side in public will hurt you in the long run.",
+"mistakes": [
+"Exploding in front of everyone in the meeting",
+"Not reacting at all"
+],
+"quiz": {
+"q": "A senior colleague took credit for your analysis. What is the first step?",
+"options": [
+"Correct it in front of everyone in the meeting",
+"Talk in private, with evidence, offering a face-saving solution",
+"Do nothing",
+"Go straight to HR"
+],
+"a": 1,
+"why": "Private + evidence + a face-saving path protects both the result and the relationship."
+},
+"formula": null
+},
+"tac_pretext": {
+"title": "Pretexting",
+"what": "Using an invented identity and story to obtain information or access.",
+"why": "Hadnagy describes pretexting as the technique in which the social engineer 'can be anyone'. A good pretext fits the target's expectations, is backed by information gathered in advance (names, the manager's name, internal jargon) and is usually combined with urgency.",
+"signs": [
+"The caller knows things about you but won't let you verify who they are",
+"A request outside procedure",
+"Resistance to a call-back or written confirmation",
+"A combination of urgency + authority + helpfulness"
+],
+"examples": [
+"Phone: 'I'm calling from central IT, could you read me the code on your screen?'",
+"Office: Someone dressed as a courier asking for a door pass",
+"Finance: 'We're calling from the custodian, let's confirm your account details.'"
+],
+"counter": [
+"Verify the identity, not the story.",
+"Set 'never' rules for sensitive information: codes, passwords, payment instructions.",
+"End the call in a controlled way: 'I'll get back to you through the official channel.'",
+"Report the incident to the security team."
+],
+"ethics": "Security tests are only done with written permission and within scope.",
+"mistakes": [
+"Trusting the caller because they knew your name",
+"Bending the rule to be polite"
+],
+"quiz": {
+"q": "What is the strongest defence against pretexting?",
+"options": [
+"Trying to catch an inconsistency in the caller's story",
+"Verifying identity through an independent channel and never giving sensitive information",
+"Giving partial information",
+"Speaking harshly"
+],
+"a": 1,
+"why": "A good pretext may have no inconsistency. Independent verification works in every case."
+},
+"formula": null
+},
+"bias_anchoring": {
+"title": "Anchoring",
+"what": "The first number we hear pulls our later estimates and valuations toward it.",
+"why": "In Ariely's experiment participants first thought about the last two digits of their social security number and then priced products; those who thought of a high number gave higher prices. People stay in 'arbitrary coherence' with the first anchor.",
+"signs": [
+"The first number has no justification",
+"All later numbers are discussed relative to it"
+],
+"examples": [
+"Negotiating a house price",
+"The first number in a salary negotiation",
+"The first offer on a block discount"
+],
+"counter": [
+"Put your own reasoned anchor down first",
+"Collect independent comparables",
+"Before deciding, ask 'What would I say if this number didn't exist?'"
+],
+"ethics": "A reasoned opening number is legitimate.",
+"mistakes": [
+"Meeting in the middle"
+],
+"quiz": {
+"q": "The best preparation against anchoring?",
+"options": [
+"Improvising in the meeting",
+"Collecting independent comparables in advance",
+"Letting the other side name the first number",
+"Never talking numbers"
+],
+"a": 1,
+"why": "Independent comparables reduce the effect of an arbitrary anchor."
+},
+"formula": null
+},
+"bias_loss_aversion": {
+"title": "Loss aversion",
+"what": "Feeling the pain of a loss more strongly than the joy of a gain of the same size.",
+"why": "Nudge describes loss aversion as one of the reasons people cling to the status quo. Ariely's chapter on ownership also shows that we focus on what we would lose.",
+"signs": [
+"'You'll lose out' language",
+"Leaving the current situation is presented as exaggeratedly costly"
+],
+"examples": [
+"Being unable to close a losing position",
+"An offer presented as 'if you miss it, you lose'"
+],
+"counter": [
+"Write the decision in both a gain and a loss frame",
+"Ask: 'If I were starting from zero, would I open this position?'"
+],
+"ethics": "Describing risks honestly is right; inflating fear is not.",
+"mistakes": [
+"Deciding based on sunk cost"
+],
+"quiz": {
+"q": "A good question to balance loss aversion?",
+"options": [
+"'How much have I lost?'",
+"'If I started from zero today, would I choose this?'",
+"'What is everyone doing?'",
+"'When will it come back?'"
+],
+"a": 1,
+"why": "A zero-based question reduces the ownership and loss effects."
+},
+"formula": null
+},
+"bias_status_quo": {
+"title": "Status quo bias",
+"what": "Preferring the current situation or the default option even when a change would be better.",
+"why": "According to Nudge the default is powerful because people act out of inertia and a sense that 'this is how it is'; the default is the strongest tool of choice architecture.",
+"signs": [
+"'We've always done it this way'",
+"The default option is never questioned"
+],
+"examples": [
+"Auto-renewing subscriptions",
+"Commission agreements that are never reviewed"
+],
+"counter": [
+"Question defaults at regular intervals",
+"Write down the cost of the change concretely"
+],
+"ethics": "Setting a default in your favour is legitimate when it is transparent.",
+"mistakes": [
+"Calling inertia 'caution'"
+],
+"quiz": {
+"q": "The most powerful tool that exploits status quo bias?",
+"options": [
+"A long contract",
+"The default option",
+"A discount",
+"Advertising"
+],
+"a": 1,
+"why": "According to Nudge, the default is the strongest tool of choice architecture."
+},
+"formula": null
+},
+"bias_overconfidence": {
+"title": "Overconfidence",
+"what": "Rating the accuracy of our own knowledge and estimates higher than it really is.",
+"why": "Nudge describes how people show unrealistic optimism and overconfidence; that is why we underestimate risks and plan too little time.",
+"signs": [
+"A single-number estimate without a confidence range",
+"Contrary evidence being ignored"
+],
+"examples": [
+"'This trade will definitely close'",
+"Being certain the other side is bluffing"
+],
+"counter": [
+"Give your estimates probabilities and then measure your calibration (the Brier score in this app)",
+"Ask: 'If I'm wrong, how would I know?'"
+],
+"ethics": "",
+"mistakes": [
+"Planning with a single scenario"
+],
+"quiz": {
+"q": "How does this app measure overconfidence?",
+"options": [
+"Total score",
+"Calibration (Brier) score",
+"How many moves you took to finish",
+"The tone you chose"
+],
+"a": 1,
+"why": "The Brier score measures how close probability estimates are to reality."
+},
+"formula": "\\text{Brier} = \\frac{1}{N}\\sum_{i=1}^{N}(p_i - o_i)^2,\\quad \\text{Calibration score} = 100\\,(1-2\\cdot\\text{Brier})"
+},
+"bias_endowment": {
+"title": "Endowment effect",
+"what": "Valuing something we own more than we would if we did not own it.",
+"why": "In Ariely's chapter 'The High Price of Ownership', students who won basketball tickets in the Duke lottery valued their tickets far above what those who did not win were willing to pay. Owners focus on what they will lose.",
+"signs": [
+"The seller's attitude that 'its value is beyond question'",
+"Being unable to let go of your own position"
+],
+"examples": [
+"A homeowner asking above the market price",
+"A manager unable to shut down his own project"
+],
+"counter": [
+"Anticipate the other side's endowment effect and work with reasoned comparables",
+"Look at your own position 'with the eyes of before you bought it'"
+],
+"ethics": "",
+"mistakes": [
+"Belittling the other side's emotional value"
+],
+"quiz": {
+"q": "How does the endowment effect affect the seller?",
+"options": [
+"It lowers the price",
+"It raises the price",
+"No effect",
+"It only affects the buyer"
+],
+"a": 1,
+"why": "Owners ask a higher price because they focus on what they would lose."
+},
+"formula": null
+},
+"bias_zero_price": {
+"title": "Zero-price effect",
+"what": "Disproportionately preferring something 'free' over a better option with a small but positive price.",
+"why": "In Ariely's experiment Lindt truffles and Hershey's Kisses were sold side by side. When Hershey's was made free, preferences shifted dramatically toward it, even though both prices had dropped by the same amount.",
+"signs": [
+"The word 'free' is put front and centre",
+"A free extra steers the decision about the main product"
+],
+"examples": [
+"Adding an unneeded item to get 'free shipping'",
+"Giving up on price in a negotiation in exchange for a 'free' extra service"
+],
+"counter": [
+"Convert the free extra into its money value",
+"Evaluate the main product without the extra"
+],
+"ethics": "",
+"mistakes": [
+"Accepting a bad main deal for the sake of a free extra"
+],
+"quiz": {
+"q": "What was the effect of 'free' in the Lindt/Hershey's experiment?",
+"options": [
+"None",
+"Preferences shifted disproportionately to the free one",
+"Lindt was preferred more",
+"Nobody bought anything"
+],
+"a": 1,
+"why": "Even though both prices fell by the same amount, a zero price changed the choice disproportionately."
+},
+"formula": null
+},
+"bias_social_vs_market": {
+"title": "Social norms vs market norms",
+"what": "When money enters a relationship, people switch from social norms (helping each other) to market norms (keeping accounts).",
+"why": "In the example Ariely tells, AARP asked lawyers to serve needy retirees for about $30 an hour; the lawyers refused. When asked to do it for free, most agreed. At a day-care centre in Israel, introducing a fine for late parents increased lateness; after the fine was removed, the old behaviour did not come back.",
+"signs": [
+"A favour being 'paid' with money",
+"Behaviour getting worse after a fine or fee is introduced"
+],
+"examples": [
+"Offering a friend money for help",
+"Measuring team helpfulness with bonuses"
+],
+"counter": [
+"Decide consciously which norm the request lives in",
+"If you bring money into a social relationship, think about the lasting effect"
+],
+"ethics": "",
+"mistakes": [
+"Trying to 'ease' a social request with money"
+],
+"quiz": {
+"q": "Why did the fine fail in the day-care example?",
+"options": [
+"The fine was too high",
+"Being late became a 'fee'; the social norm turned into a market norm",
+"Parents didn't notice",
+"The centre didn't enforce it"
+],
+"a": 1,
+"why": "The fine turned lateness into a service that could be paid for and removed the feeling of guilt."
+},
+"formula": null
+},
+"bias_relativity": {
+"title": "Relativity and decoy options",
+"what": "Evaluating options not by their absolute value but by comparing them with what is next to them.",
+"why": "In Ariely's Economist subscription example: web-only was $59, print-only $125 and print + web also $125. The print-only subscription worked as a decoy that made the package look attractive.",
+"signs": [
+"An option nobody would choose",
+"The middle of three options looking 'reasonable'"
+],
+"examples": [
+"The very expensive wine on a restaurant menu",
+"The 'Gold' package in a consulting proposal"
+],
+"counter": [
+"Remove the decoy from the list and decide again",
+"Add your own comparison set"
+],
+"ethics": "",
+"mistakes": [
+"Automatically assuming the middle option is 'safe'"
+],
+"quiz": {
+"q": "What is the purpose of a decoy option?",
+"options": [
+"To be sold",
+"To make another option look attractive by comparison",
+"To lower the price",
+"To inform the customer"
+],
+"a": 1,
+"why": "The decoy makes the target option look better by comparison."
+},
+"formula": null
+},
+"bias_herding": {
+"title": "Herd behaviour",
+"what": "Using what others do as information and conforming to them.",
+"why": "According to Nudge, social influence works in two ways: other people's behaviour gives information and creates peer pressure. People may conform even to arbitrary group judgements.",
+"signs": [
+"'Everyone is buying'",
+"Looking at the crowd's behaviour instead of your own data"
+],
+"examples": [
+"Increasing a position in a market frenzy",
+"Agreeing with whoever speaks first in a meeting"
+],
+"counter": [
+"Go back to your own data and criteria",
+"In meetings, collect independent written views first"
+],
+"ethics": "",
+"mistakes": [
+"Mistaking going against the crowd for independence (that can be another bias)"
+],
+"quiz": {
+"q": "A method that reduces the herd effect in meetings?",
+"options": [
+"Letting the most senior person speak first",
+"Collecting views independently and in writing first",
+"Voting openly",
+"Deciding quickly"
+],
+"a": 1,
+"why": "Independent collection stops the first opinion from becoming an anchor."
+},
+"formula": null
+},
+"bias_doors_open": {
+"title": "Keeping doors open",
+"what": "Paying a price to keep options alive even when they aren't worth it.",
+"why": "In Ariely's computer-game experiment, when doors started to disappear participants spent clicks keeping lower-paying doors open, and their total earnings fell.",
+"signs": [
+"Sudden interest in an option that is closing",
+"Fear of missing out"
+],
+"examples": [
+"Keeping many job opportunities going without focusing on any",
+"Panicking when the other side says 'the offer is closing'"
+],
+"counter": [
+"Write down what you would really lose if the door closed",
+"Focus on a small number of options"
+],
+"ethics": "",
+"mistakes": [
+"Mistaking the number of options for strength"
+],
+"quiz": {
+"q": "What did participants do in Ariely's doors experiment?",
+"options": [
+"Focused on the best door",
+"Gave up earnings to keep disappearing doors open",
+"Quit the game",
+"Clicked at random"
+],
+"a": 1,
+"why": "The chance of disappearing made even low-value options attractive."
+},
+"formula": null
+},
+"bias_expectations": {
+"title": "Expectation effect",
+"what": "What we expect from something changes how we experience it.",
+"why": "Ariely describes how expectations and price shape experience: the question in the book's introduction is why the one-cent version of the same aspirin doesn't cure a headache while the 50-cent version does.",
+"signs": [
+"Emphasis on label and brand",
+"Price presented as proof of quality"
+],
+"examples": [
+"Accepting an expensive consulting report without question",
+"Considering a counterparty trustworthy because of their title"
+],
+"counter": [
+"Separate the label from the substance",
+"Do a blind evaluation: hide the source and look at the content"
+],
+"ethics": "",
+"mistakes": [
+"Equating price with quality"
+],
+"quiz": {
+"q": "A way to reduce the expectation effect?",
+"options": [
+"Choose the more expensive one",
+"Hide the source and evaluate the content",
+"Trust the brand",
+"Decide quickly"
+],
+"a": 1,
+"why": "Blind evaluation limits how much expectation distorts perception."
+},
+"formula": null
+},
+"bias_arousal": {
+"title": "Deciding under emotional arousal",
+"what": "Decisions made while angry, excited or afraid deviate from our preferences when calm.",
+"why": "In 'The Influence of Arousal' Ariely shows that people in a calm state predict their own aroused behaviour badly.",
+"signs": [
+"A raised voice, fast speech",
+"Pressure to decide 'now'"
+],
+"examples": [
+"Words said in an argument that can't be taken back",
+"A 'revenge trade' after a loss"
+],
+"counter": [
+"Set rules in advance (e.g. 'I don't send emails when angry')",
+"Take a break, postpone the decision",
+"Calm the body: breathing, distance"
+],
+"ethics": "",
+"mistakes": [
+"Deciding in the heat of the moment"
+],
+"quiz": {
+"q": "The best preparation for heated situations?",
+"options": [
+"Reacting instantly",
+"Rules set in advance and postponing",
+"More caffeine",
+"Focusing on being right"
+],
+"a": 1,
+"why": "Pre-commitment stops the heated moment from taking over the decision."
+},
+"formula": null
+},
+"bias_self_control": {
+"title": "Procrastination / self-control",
+"what": "Sacrificing tomorrow's goal for today's convenience.",
+"why": "In his homework-deadline experiment with students, Ariely describes how evenly spaced deadlines set from outside gave the best results, while those allowed to choose their own deadlines ended up in the middle. Nudge also discusses pre-commitment devices against temptation.",
+"signs": [
+"'I'll start tomorrow'",
+"Vague promises"
+],
+"examples": [
+"A teammate who keeps postponing the report",
+"Letting your own study plan slip"
+],
+"counter": [
+"Set small, concrete interim deadlines",
+"Make the commitment written and visible"
+],
+"ethics": "",
+"mistakes": [
+"Relying on one big single deadline"
+],
+"quiz": {
+"q": "Which arrangement gave the best result in Ariely's experiment?",
+"options": [
+"A single deadline",
+"Deadlines chosen by the student",
+"Evenly spaced deadlines set from outside",
+"No deadline"
+],
+"a": 2,
+"why": "Evenly spaced deadlines set from outside prevented procrastination best."
+},
+"formula": null
+},
+"bias_distrust_cycle": {
+"title": "The cycle of distrust",
+"what": "Once trust has been abused, people discount even honest messages.",
+"why": "Ariely describes how abused trust creates a general climate of suspicion that also harms honest parties.",
+"signs": [
+"Every offer is met with suspicion",
+"Even evidence is not enough"
+],
+"examples": [
+"A client misled once rejecting every later product",
+"Nobody believing the real urgency of a trader who used fake urgency"
+],
+"counter": [
+"Manage long-term credibility like an asset",
+"Correct yourself openly when you are wrong"
+],
+"ethics": "Spending trust for a short-term gain is the most expensive move in the long run.",
+"mistakes": [
+"Putting a short-term tactical win ahead of long-term reputation"
+],
+"quiz": {
+"q": "Who is harmed most by the cycle of distrust?",
+"options": [
+"Only the liar",
+"Everyone, honest parties included",
+"Nobody",
+"Only the buyer"
+],
+"a": 1,
+"why": "A climate of suspicion discounts honest messages too."
+},
+"formula": null
+},
+"aw_know_enemy": {
+"title": "Know the other side and know yourself",
+"what": "According to Sun Tzu, the outcome comes from the relative knowledge of the two sides: whoever knows the other side and himself is not endangered; whoever does not know one of them multiplies his risk. According to 'The Use of Spies', foreknowledge comes not from guesswork but from people and information.",
+"why": "Information asymmetry is the biggest lever in negotiation and conflict. Knowing your own weaknesses (your deadline, your walk-away point, your emotional triggers) makes it harder for the other side to steer you.",
+"signs": [
+"Questions about the other side's incentives remain unanswered",
+"Going into a meeting without knowing your own BATNA"
+],
+"examples": [
+"Before a block trade: does the other side have an end investor, what is their risk committee limit?",
+"Before a salary negotiation: how urgently does the company need to hire?",
+"Before a dispute with a neighbour: are they really aware of the problem?"
+],
+"counter": [
+"Before the meeting make a two-column table: 'What I know about them / what I don't'",
+"Prepare a question for every 'I don't know'",
+"Write down your own walk-away point and triggers"
+],
+"ethics": "Gathering information is legitimate; espionage and illegal information gathering are not.",
+"mistakes": [
+"Taking an assumption for knowledge"
+],
+"quiz": {
+"q": "According to Sun Tzu, where does foreknowledge come from?",
+"options": [
+"Prophecy",
+"Analogies with the past",
+"People and information",
+"Luck"
+],
+"a": 2,
+"why": "The Giles translation stresses that foreknowledge is obtained not from spirits or calculation but from people who know the enemy's situation."
+},
+"formula": null
+},
+"aw_deception": {
+"title": "All warfare is based on deception",
+"what": "In 'Laying Plans' Sun Tzu advises appearing weak when strong and far when near: the picture your rival has of you is a battlefield.",
+"why": "Perception management shapes the other side's decisions before you move. In this app the principle is treated defensively: assume the other side is also managing your perception.",
+"signs": [
+"A mismatch between appearance and behaviour",
+"A counterpart who seems too relaxed or too hurried"
+],
+"examples": [
+"A trader's 'I don't care' attitude together with a wish to close fast",
+"A rival firm saying 'we have plenty of offers'"
+],
+"counter": [
+"Test the appearance: ask for evidence, stay silent, stretch the time",
+"Give away no unnecessary information on your side"
+],
+"ethics": "This app does not teach deception; it trains recognition and defence.",
+"mistakes": [
+"Seeing deception everywhere and sliding into paranoia"
+],
+"quiz": {
+"q": "What is the defensive use of this principle in a negotiation?",
+"options": [
+"Lying",
+"Testing the other side's appearance",
+"Not talking at all",
+"Rejecting every offer"
+],
+"a": 1,
+"why": "Testing appearances with evidence is the defence against deception."
+},
+"formula": null
+},
+"aw_win_without_fighting": {
+"title": "Winning without fighting",
+"what": "In 'Attack by Stratagem' Sun Tzu says supreme excellence is breaking the enemy's resistance without fighting.",
+"why": "Conflict is costly: it burns the relationship, reputation and the future. The best outcome is one that leaves the other side standing and open to cooperation.",
+"signs": [
+"You won, but the other side became an enemy",
+"The door closed on the next deal"
+],
+"examples": [
+"Doing the next presentation together with Selin instead of a public fight",
+"Agreeing on hours with the neighbour without going to the building management"
+],
+"counter": [
+"Position yourself first: evidence, alternatives, allies",
+"Leave the other side a face-saving exit"
+],
+"ethics": "",
+"mistakes": [
+"Equating winning with the other side losing"
+],
+"quiz": {
+"q": "According to Sun Tzu, what is the highest skill?",
+"options": [
+"Winning every battle",
+"Breaking resistance without fighting",
+"Attacking fast",
+"Retreating"
+],
+"a": 1,
+"why": "Supreme excellence is superiority without conflict."
+},
+"formula": null
+},
+"aw_variations": {
+"title": "The five dangerous faults of a leader",
+"what": "In 'Variation in Tactics' Sun Tzu lists five faults: recklessness, cowardice, a hasty temper, a delicate sense of honour and over-solicitude. Each can be provoked by an opponent.",
+"why": "The other side can steer you through your own weakness: with provocation if you anger quickly, with insults if you guard your honour, with urgency if you are overly anxious.",
+"signs": [
+"A remark that hits you personally",
+"A challenge aimed at your pride"
+],
+"examples": [
+"The provocation 'Can't you even do something this simple?'",
+"The challenge 'You can't take this risk'"
+],
+"counter": [
+"Know your own fault profile",
+"When provoked, name it: 'This was said to make me angry.'",
+"Postpone the decision to a calm moment"
+],
+"ethics": "",
+"mistakes": [
+"Thinking that answering a provocation is strength"
+],
+"quiz": {
+"q": "How is a quick-tempered leader exploited?",
+"options": [
+"With praise",
+"With provocation and insults",
+"By giving information",
+"By staying silent"
+],
+"a": 1,
+"why": "Sun Tzu explains that a hasty-tempered leader can be provoked by insults."
+},
+"formula": null
+},
+"pr_feared_loved": {
+"title": "Better to be loved or feared?",
+"what": "In chapter 17 Machiavelli says that if you cannot be both, it is safer to be feared than loved, but hatred must be avoided at all costs; the way to avoid hatred is not to touch other people's property and honour.",
+"why": "In this app the principle reads like this: firmness and predictability bring respect; humiliation breeds hatred and, in the long run, leads people to unite against you.",
+"signs": [
+"Respect increasing when you set a boundary",
+"The other side turning into a waiting enemy after being humiliated"
+],
+"examples": [
+"Clear rules inside the team (respect) / a public reprimand (hatred)",
+"A clear commission policy for a client (respect) / a dismissive tone (hatred)"
+],
+"counter": [
+"Clear boundary + respectful language",
+"Never humiliate anyone in public"
+],
+"ethics": "Some of Machiavelli's advice is morally debatable; here it is used only for the balance between defence and respect.",
+"mistakes": [
+"Confusing fear with threats"
+],
+"quiz": {
+"q": "According to Machiavelli, what must be avoided at all costs?",
+"options": [
+"Being loved",
+"Being feared",
+"Being hated",
+"Generosity"
+],
+"a": 2,
+"why": "Fear is acceptable; hatred brings the ruler down."
+},
+"formula": null
+},
+"pr_fox_lion": {
+"title": "The fox and the lion",
+"what": "In chapter 18 Machiavelli writes that a ruler must be like the fox to recognise traps and like the lion to frighten wolves; he argues a promise is kept as long as interest allows.",
+"why": "A defensive reading: assume the other side will keep its word only while the incentives last. Tie commitments to enforceable terms.",
+"signs": [
+"A verbal commitment with nothing in writing",
+"The message changing the moment the incentives change"
+],
+"examples": [
+"A verbal promise of a commission discount",
+"'We'll think of you for the next deal'"
+],
+"counter": [
+"Put verbal promises in writing",
+"Ask what happens to the commitment if the incentives change"
+],
+"ethics": "",
+"mistakes": [
+"Sliding to the extremes of naive trust or total suspicion"
+],
+"quiz": {
+"q": "What does the fox metaphor represent?",
+"options": [
+"Brute force",
+"The cleverness to recognise traps",
+"Generosity",
+"Loyalty"
+],
+"a": 1,
+"why": "The fox recognises traps; the lion frightens wolves."
+},
+"formula": null
+},
+"gpp_ego_states": {
+"title": "Parent, Adult and Child ego states",
+"what": "Berne models behaviour as switching between three ego states: Parent (learned rules, criticism or protection), Adult (processing data, testing reality) and Child (feelings, spontaneity, compliance or rebellion).",
+"why": "Manipulation usually tries to hook your Parent (guilt, responsibility) or your Child (fear, need for approval). Answering from the Adult leaves the hook empty.",
+"signs": [
+"'How could you do this!' (Critical Parent)",
+"'Please save me' (Child)",
+"'What does the data say?' (Adult)"
+],
+"examples": [
+"A client scolding you → Adult answer: 'Which number bothered you? Let's look at it together.'",
+"A teammate's helplessness → Adult answer: 'At which step did you get stuck?'"
+],
+"counter": [
+"Name which ego state the incoming message comes from",
+"Answer from the Adult, concretely and briefly",
+"If needed, cross the transaction: answer the Parent with the Adult"
+],
+"ethics": "Berne's model is a theoretical framework, not an experimentally validated personality scale.",
+"mistakes": [
+"Answering the Parent with the Parent and escalating the argument"
+],
+"quiz": {
+"q": "From which ego state is it most effective to answer a manipulative accusation?",
+"options": [
+"Critical Parent",
+"Adapted Child",
+"Adult",
+"Rebellious Child"
+],
+"a": 2,
+"why": "An Adult answer leaves the hook empty and brings the topic back to the data."
+},
+"formula": null
+},
+"gpp_transactions": {
+"title": "Complementary and crossed transactions",
+"what": "According to Berne, communication flows as long as transactions are complementary (the reply comes from the expected ego state); a crossed transaction interrupts it.",
+"why": "A conscious crossed transaction is a tool for breaking a manipulative loop: if the other side calls from the Child and expects the Parent from you, answering from the Adult stops the loop.",
+"signs": [
+"The same argument happening again and again in the same way",
+"You always taking the same role"
+],
+"examples": [
+"Asking a question instead of offering a solution in the 'Yes, But' game",
+"Offering concrete data instead of an apology to a scolding client"
+],
+"counter": [
+"Notice the expected reply",
+"Consciously answer from a different ego state"
+],
+"ethics": "",
+"mistakes": [
+"Thinking every crossed transaction is rude"
+],
+"quiz": {
+"q": "The practical benefit of a crossed transaction?",
+"options": [
+"Speeding up communication",
+"Breaking a repeating manipulative loop",
+"Embarrassing the other side",
+"Closing the topic"
+],
+"a": 1,
+"why": "An unexpected but calm reply disrupts the game's script."
+},
+"formula": null
+},
+"gpp_games_def": {
+"title": "What is a 'game'?",
+"what": "Berne defines a game as a repeating series of transactions with a hidden motive leading to a predictable payoff: a seemingly reasonable conversation, a different message underneath and an emotional 'payoff' at the end.",
+"why": "Games repeat because they give the player something: being proven right, escaping responsibility, being the victim. When you notice the payoff and refuse your role, the game cannot continue.",
+"signs": [
+"The same script repeating with different people",
+"Always ending with the same feeling"
+],
+"examples": [
+"'Yes, But'",
+"'Kick Me'",
+"'Now I've Got You'",
+"'Look How Hard I've Tried'"
+],
+"counter": [
+"Notice the repetition",
+"Name the hidden payoff (to yourself)",
+"Refuse your role in the script"
+],
+"ethics": "The idea of a game is for recognising a pattern, not for labelling a person.",
+"mistakes": [
+"Telling the other side 'you're playing a game'"
+],
+"quiz": {
+"q": "What keeps a game going?",
+"options": [
+"Chance",
+"The hidden payoff it gives the player",
+"Bad intentions",
+"Ignorance"
+],
+"a": 1,
+"why": "According to Berne, games repeat because they provide a payoff."
+},
+"formula": null
+},
+"vj_leaps": {
+"title": "LEAPS",
+"what": "Thompson's sequence for communicating with difficult people: Listen, Empathize, Ask, Paraphrase, Summarize.",
+"why": "Someone who feels unheard raises their voice. Paraphrasing in your own words proves to the other side that they were heard and brings misunderstandings to the surface. This lowers tension and reveals the real need.",
+"signs": [
+"The other side repeating the same thing again and again (they feel unheard)",
+"The tone of voice rising"
+],
+"examples": [
+"Parking: 'So you've been unable to get out for half an hour and you're in a hurry, right?'",
+"Client: 'As I understand it, the problem isn't the commission but the delay in reporting?'"
+],
+"counter": [
+"Listen without interrupting",
+"Name the feeling",
+"Ask open questions",
+"Restate it in your own words",
+"Summarise what was understood and propose the next step"
+],
+"ethics": "The technique works when used sincerely; mechanical repetition backfires.",
+"mistakes": [
+"Paraphrasing by parroting the exact words"
+],
+"quiz": {
+"q": "Why is the 'P' in LEAPS critical?",
+"options": [
+"It persuades the other side",
+"It proves they were heard and reveals misunderstandings",
+"It shortens the conversation",
+"It sets a boundary"
+],
+"a": 1,
+"why": "Restating in your own words shows that you understood."
+},
+"formula": null
+},
+"vj_five_step": {
+"title": "The Five-Step Hard Style",
+"what": "Thompson's sequence for situations where a boundary must be held: ask, set context (explain why), present options, confirm, act.",
+"why": "People respond better to reasons and options than to orders. Each step offers the other side a way out before escalation; the last step (action) is used only when the others are exhausted.",
+"signs": [
+"The other side resisting an order given without reasons",
+"A person left with no options turning aggressive"
+],
+"examples": [
+"Neighbour: 'Could you turn the music down? (ask) I'm at work at 7 tomorrow (context). After 11 pm, headphones, or later on weekends (options). Deal? (confirm)'",
+"Street: 'I'm moving the car; if you take a step back I can get out quickly.'"
+],
+"counter": [
+"Ask",
+"Explain why",
+"Offer options (in their interest)",
+"Confirm",
+"If necessary, act (move away, ask for help, use the official channel)"
+],
+"ethics": "The action step is for protecting safety, not for punishing.",
+"mistakes": [
+"Jumping straight to action"
+],
+"quiz": {
+"q": "In the Five-Step Hard Style, whose interest are the options presented in?",
+"options": [
+"Yours",
+"The other side's",
+"Nobody's",
+"A third party's"
+],
+"a": 1,
+"why": "An option offered in the other side's interest produces voluntary compliance."
+},
+"formula": null
+},
+"vj_empathy_absorption": {
+"title": "Empathy and deflectors",
+"what": "For Thompson, empathy is seeing through the other person's eyes; deflectors (strip phrases) are short, calm sentences that absorb an insult: 'I understand, but…', 'I appreciate that, but…'.",
+"why": "Answering an insult with an insult hands control to the other side. A short deflector acknowledges the feeling and carries the conversation back to the topic; you respond instead of reacting.",
+"signs": [
+"A personal insult",
+"The topic drifting"
+],
+"examples": [
+"'Who are you to tell me what to do?' → 'You may be right; still, let's look at how to move the car quickly.'"
+],
+"counter": [
+"Don't take the insult personally",
+"Use a short deflector",
+"Go straight back to the topic"
+],
+"ethics": "",
+"mistakes": [
+"Saying the deflector in a sarcastic tone"
+],
+"quiz": {
+"q": "The purpose of a deflector?",
+"options": [
+"To silence the other side",
+"To absorb the insult and return to the topic",
+"To prove you are right",
+"To change the subject"
+],
+"a": 1,
+"why": "A deflector neutralises the insult and keeps control with you."
+},
+"formula": null
+},
+"vj_face_saving": {
+"title": "Correct without humiliating",
+"what": "Thompson advises holding people accountable while preserving their dignity; a humiliated person waits for revenge.",
+"why": "Loss of face is one of the strongest sources of resistance. Offering a face-saving path shortens the road to the result you want.",
+"signs": [
+"A demand for public correction",
+"A counterpart who feels cornered"
+],
+"examples": [
+"To Selin: 'Let's present the analysis together at the next committee.'",
+"To a client: 'The numbers changed, it isn't your fault; let's set the new level together.'"
+],
+"counter": [
+"Talk in private",
+"Describe the behaviour, not the person",
+"Offer a way out"
+],
+"ethics": "",
+"mistakes": [
+"Valuing being right over the outcome"
+],
+"quiz": {
+"q": "Why is a face-saving path effective?",
+"options": [
+"It makes the other side look weak",
+"It reduces resistance and speeds up the way to the result",
+"It puts the other side in your debt",
+"It closes the topic"
+],
+"a": 1,
+"why": "A person whose dignity is protected is more open to agreement."
+},
+"formula": null
+},
+"nu_choice_architecture": {
+"title": "Choice architecture",
+"what": "According to Thaler and Sunstein, the way options are presented shapes decisions. The tools: defaults, expecting error, feedback, understandable mappings, structuring complex choices and incentives.",
+"why": "In this app it is used both ways: the other side may be acting as your choice architect (defaults, decoy options). You can also set the default of a deal transparently.",
+"signs": [
+"Pre-ticked options",
+"Complex offers that are hard to compare"
+],
+"examples": [
+"Automatic renewal in a contract",
+"A default reporting package in a commission agreement"
+],
+"counter": [
+"Notice the default and question it",
+"Reduce a complex offer to a single table",
+"Set a reasonable, transparent default in your own proposal"
+],
+"ethics": "Libertarian paternalism means steering while preserving freedom of choice; the authors argue that such steering should be something you can explain openly.",
+"mistakes": [
+"Assuming the default is 'neutral'"
+],
+"quiz": {
+"q": "The most powerful tool of choice architecture?",
+"options": [
+"Advertising",
+"The default option",
+"Price",
+"Brand"
+],
+"a": 1,
+"why": "Defaults are powerful because they combine with inertia."
+},
+"formula": null
+},
+"nu_herd": {
+"title": "Social influence and the herd",
+"what": "According to Nudge, people both get information from what others do and feel peer pressure.",
+"why": "Under uncertainty the crowd's behaviour is shortcut information; but that information may be wrong, made up or not suited to you.",
+"signs": [
+"Emphasis on 'everyone'",
+"Your own criteria being pushed into the background"
+],
+"examples": [
+"Agreeing with the first view in an investment committee",
+"The other side saying 'that's the market'"
+],
+"counter": [
+"Collect independent views",
+"Make the crowd's data concrete"
+],
+"ethics": "",
+"mistakes": [
+"Blindly opposing the crowd"
+],
+"quiz": {
+"q": "The two routes of social influence?",
+"options": [
+"Price and quality",
+"Information and peer pressure",
+"Fear and anger",
+"Time and money"
+],
+"a": 1,
+"why": "Nudge splits social influence into information and peer pressure."
+},
+"formula": null
+},
+"se_elicitation": {
+"title": "Elicitation",
+"what": "According to Hadnagy, the art of extracting information within a natural conversation without asking directly: flattery, a deliberately false statement (which pushes the other person to correct it), assumed knowledge and shared interests.",
+"why": "People like to correct, to help and to show their expertise. A deliberately wrong statement pushes the other side to give the correct information.",
+"signs": [
+"The conversation keeps returning to your business and your numbers",
+"A wrong assumption offered as 'I suppose it's…'"
+],
+"examples": [
+"At an event: 'I suppose your desk does about 5,000 VİOP contracts a day?' → while correcting it you give the real number"
+],
+"counter": [
+"Put sensitive numbers on a 'not discussed' list",
+"You don't have to correct a wrong assumption: 'Let's not get into details.'",
+"Notice where the conversation is heading"
+],
+"ethics": "Study elicitation only to protect your own information.",
+"mistakes": [
+"Talking too much to show your expertise"
+],
+"quiz": {
+"q": "Why does a deliberately false statement work?",
+"options": [
+"People don't like lying",
+"People feel the need to correct it and give the right information",
+"It confuses",
+"It builds trust"
+],
+"a": 1,
+"why": "The urge to correct reveals the information voluntarily."
+},
+"formula": null
+},
+"se_influence_authority": {
+"title": "Principles of influence (Hadnagy)",
+"what": "Hadnagy's influence tactics: reciprocity, obligation, concession, scarcity, authority, commitment and consistency, liking, consensus (social proof).",
+"why": "These principles rely on shortcuts in human nature: returning a favour, keeping your word, obeying authority, wanting what is scarce. Once named, they lose their power.",
+"signs": [
+"An unrequested favour → followed by a request",
+"Moving from a small 'yes' to a big 'yes' (consistency)",
+"Scarcity + authority together"
+],
+"examples": [
+"A salesperson buying a meal and then asking for a concession",
+"'You agreed last time, so now…'"
+],
+"counter": [
+"Name the principle",
+"Separate the decision from the principle and go back to your own criteria"
+],
+"ethics": "Using these principles transparently and for mutual benefit is persuasion; using them covertly and one-sidedly is manipulation.",
+"mistakes": [
+"Knowing the principles but still acting on the immediate reaction"
+],
+"quiz": {
+"q": "Which principle does 'You agreed last time' use?",
+"options": [
+"Scarcity",
+"Commitment and consistency",
+"Authority",
+"Liking"
+],
+"a": 1,
+"why": "It creates pressure to stay consistent with an earlier commitment."
+},
+"formula": null
+},
+"as_red_flags": {
+"title": "Red flags from the seduction process",
+"what": "Some steps in Greene's process (mixed signals, creating a need, mixing pleasure and pain, isolating the victim) are warning signs when they are used on you.",
+"why": "These steps create dependence by unsettling the other person's emotional balance. Greene's book is an interpretation of historical anecdotes; in this app it is used only for recognition.",
+"signs": [
+"A cyclical switching between warm and cold behaviour",
+"Efforts to separate you from the people around you",
+"First creating a sense of lack and then offering the solution"
+],
+"examples": [
+"In a relationship: being pulled away from your friends",
+"At work: a manager saying 'only I understand you'",
+"In sales: first creating anxiety and then offering the product"
+],
+"counter": [
+"Write down the cycle with dates",
+"Talk to third parties you trust",
+"Treat isolation and hot-cold cycles as reasons to step back"
+],
+"ethics": "Using these techniques on real people is abuse; this app is not used for that.",
+"mistakes": [
+"Automatically taking intense attention for a real bond"
+],
+"quiz": {
+"q": "Which of these is a red flag?",
+"options": [
+"Consistent interest",
+"A hot-cold cycle and isolation",
+"Open communication",
+"Respect for boundaries"
+],
+"a": 1,
+"why": "Cyclical warmth and coldness and isolation are techniques for creating dependence."
+},
+"formula": null
+},
+"nego_batna": {
+"title": "BATNA (best alternative to a negotiated agreement)",
+"what": "The best option you have if you walk away from the table. The concept comes from Fisher and Ury; it is not one of the uploaded books.",
+"why": "Your negotiating power depends largely on your BATNA: with a good alternative you can turn down a bad deal. Estimating the other side's BATNA lets you estimate their walk-away point.",
+"signs": [
+"The other side changing the subject when asked about their alternative (a weak BATNA)",
+"Going into a negotiation without knowing your own alternative"
+],
+"examples": [
+"Block trade: is there another bank, can it be sold into the market in pieces?",
+"Consulting: other clients, capacity"
+],
+"counter": [
+"Write down and improve your BATNA before the meeting",
+"Estimate and test the other side's BATNA",
+"Set your walk-away point according to your BATNA"
+],
+"ethics": "Inventing an alternative that does not exist is a bluff and puts trust at risk.",
+"mistakes": [
+"Revealing your BATNA and looking weak",
+"Negotiating hard with a weak BATNA"
+],
+"quiz": {
+"q": "What should the walk-away point be based on?",
+"options": [
+"The other side's offer",
+"Your own BATNA",
+"The average",
+"Emotional value"
+],
+"a": 1,
+"why": "A deal worse than your BATNA should be rejected."
+},
+"formula": null
+},
+"safety_withdrawal": {
+"title": "Safe withdrawal and asking for help",
+"what": "In an encounter that could turn violent the goal is not to win but to stay safe: distance, a way out, a calm voice and, if needed, calling for help (112 in Turkey).",
+"why": "Escalation is not linear; beyond a certain threshold it cannot be controlled. Withdrawing early prevents irreversible outcomes. Sun Tzu's chapters on terrain also remind us that withdrawing from bad ground is not defeat.",
+"signs": [
+"The distance closing",
+"Clenched fists, a fixed stare",
+"Sentences containing threats",
+"Alcohol or crowd pressure"
+],
+"examples": [
+"A parking argument",
+"Being heckled on the street at night",
+"An angry driver in traffic"
+],
+"counter": [
+"Keep your distance, keep your hands visible",
+"Lower your voice, use short sentences",
+"Offer an option and move away",
+"If needed, call 112 and find witnesses"
+],
+"ethics": "You always have the right to defend yourself; but this app trains safe exits, not escalation.",
+"mistakes": [
+"Staying in order to be right",
+"Turning your back and continuing the argument"
+],
+"quiz": {
+"q": "What is 'success' in a dangerous encounter?",
+"options": [
+"Winning the argument",
+"Leaving safely",
+"Silencing the other side",
+"Proving you are right"
+],
+"a": 1,
+"why": "In these scenarios success is a safe exit."
+},
+"formula": null
+},
+"conn_calibration": {
+"title": "Calibration when meeting someone",
+"what": "Meeting someone is not a monologue but a constant process of reading and adjusting: as the other person's interest and comfort grow you go deeper; as they fall you slow down or step back.",
+"why": "People open up when they feel safe and heard. Hadnagy describes genuine interest and listening as the foundation of rapport; Verbal Judo's LEAPS sequence also puts listening and reflecting in your own words first. Greene's Anti-Seducer type shows the opposite: insistence, self-focus and not reading the other person kill attraction. Calibration is the skill of staying between those two extremes.",
+"signs": [
+"Open signals: torso and feet turned toward you, answering a question with a question, giving details, smiling, keeping the conversation going",
+"Closed signals: short answers, glancing at the phone or the door, torso half turned away, a barrier with arms or a bag",
+"A single signal is not proof; look at clusters and at her normal baseline"
+],
+"examples": [
+"The Moda queue: a light joke about the menu dilemma, then a question about her choice. If she keeps the conversation going, deepen your curiosity.",
+"The Kadıköy café: instead of a 'quiz' question about her book, share your own impression and ask for hers",
+"First date: if things are cooling, without getting defensive: 'Your mind seems somewhere else tonight, is everything OK?'"
+],
+"counter": [
+"Context first: build a natural bridge from the setting (the menu, the book, the delay)",
+"Listen and reflect: give back what she said in your own words",
+"Turn your curiosity toward her world; balance talking about yourself",
+"Re-read the signals every 30–60 seconds",
+"If openness is high, propose a concrete, pressure-free next step; if not, make a warm exit"
+],
+"ethics": "The goal is the other person's voluntary 'yes'. Ignoring signals, insisting or using manipulative techniques is unethical and also backfires.",
+"mistakes": [
+"Memorising ready-made lines",
+"Firing questions like an interrogation",
+"Asking for contact details too early",
+"Taking closed signals for 'playing hard to get'"
+],
+"quiz": {
+"q": "The woman you're talking to gives short answers and keeps looking at her phone. The best move?",
+"options": [
+"Ask for her number",
+"Make more jokes",
+"Close the conversation with a warm sentence, or slow the pace and give her space",
+"Ask why she is looking at her phone"
+],
+"a": 2,
+"why": "A cluster of closed signals calls for giving space or a graceful exit, not for more pressure."
+},
+"formula": null
+},
+"conn_rejection": {
+"title": "Handling rejection gracefully",
+"what": "After a 'no' or a signal of disinterest, making a short, warm and definite exit.",
+"why": "How you react to rejection is the moment that shows your character most clearly. Verbal Judo's approach of 'taking criticism with dignity' and Machiavelli's warning against being despised meet here: getting defensive, bargaining or sulking makes you smaller. In a shared circle (a party, a workplace) reputation spreads fast; a graceful exit keeps the door open for the next encounter.",
+"signs": [
+"A clear 'no' or 'I'm in a relationship'",
+"Repeated closed signals",
+"A vague postponement like 'we'll see'"
+],
+"examples": [
+"'Got it, it was nice talking with you. Enjoy your coffee!'",
+"At a party: 'Nice to meet you, see you at Selin's next get-together.'"
+],
+"counter": [
+"Accept it: 'Got it.'",
+"Say a warm closing sentence",
+"Leave; don't bargain, don't try to persuade",
+"Make a note to yourself: which signal could you have seen earlier?"
+],
+"ethics": "'No' is an answer, not a persuasion problem.",
+"mistakes": [
+"Asking 'Why?'",
+"Insisting or bargaining",
+"Sulking or making a snide remark"
+],
+"quiz": {
+"q": "A woman said 'Thanks, but I'm in a relationship'. The best response?",
+"options": [
+"Say 'we'll just have coffee'",
+"Say 'Got it, it was a nice chat, have a good day!' and leave",
+"Ask how serious it is",
+"Leave your number"
+],
+"a": 1,
+"why": "A short, warm, definite exit protects her comfort and your self-respect."
+},
+"formula": null
+},
+"as_charmer": {
+"title": "The Charmer",
+"what": "One of Greene's types: gives attention to the other person rather than to himself, listens and makes them feel good, avoids conflict.",
+"why": "People relax around someone who is genuinely interested in them. Greene interprets this type through historical figures; it is not an experimental finding. In this app it is used in two directions: giving your attention to the other person when meeting someone, and noticing when you are being steered by excessive charm at work.",
+"signs": [
+"The conversation always turning to you (if it is being used on you)",
+"Praise intensifying at the moment of decision"
+],
+"examples": [
+"Meeting someone: curiosity about what she tells you instead of talking about yourself",
+"Work: the other side praising you and then asking for a concession"
+],
+"counter": [
+"Meeting someone: ask, listen, reflect",
+"At work: separate the compliment from the decision"
+],
+"ethics": "Genuine interest builds a bond; instrumental charm destroys trust once it is noticed.",
+"mistakes": [
+"Pretending to listen while waiting for your turn"
+],
+"quiz": {
+"q": "The core behaviour of the Charmer type?",
+"options": [
+"Talking about himself",
+"Giving attention to the other person",
+"Keeping his distance",
+"Challenging"
+],
+"a": 1,
+"why": "According to Greene, the Charmer turns attention toward the other person."
+},
+"formula": null
+},
+"as_anti_seducer": {
+"title": "The Anti-Seducer",
+"what": "The type Greene teaches by contrast: repelling traits such as insecurity, self-absorption, insistence, not listening and rudeness.",
+"why": "Attraction grows when the other person feels comfortable and valued. Insisting, talking about yourself all the time and ignoring the other person's signals do the exact opposite. When meeting someone, the 'what not to do' list gives results faster than the 'what to do' list.",
+"signs": [
+"A one-sided conversation",
+"Insisting 'But why?'",
+"Boasting, talking about yourself",
+"Entering the other person's space"
+],
+"examples": [
+"Someone in a queue who keeps talking about himself and his job",
+"Someone who starts bargaining after being turned down"
+],
+"counter": [
+"Balance the talking time",
+"Read the signals and step back if needed",
+"Be curious instead of boasting"
+],
+"ethics": "",
+"mistakes": [
+"Trying to cover insecurity with excessive self-confidence"
+],
+"quiz": {
+"q": "Which of these is an Anti-Seducer trait?",
+"options": [
+"Curiosity",
+"Insistence",
+"Listening",
+"Humour"
+],
+"a": 1,
+"why": "Insistence ignores the other person's autonomy and repels."
+},
+"formula": null
+},
+"se_rapport": {
+"title": "Building rapport",
+"what": "According to Hadnagy, quick rapport is built through genuine interest, good listening, matching the other person's pace and finding common ground instead of feeding your ego.",
+"why": "People trust more easily those who resemble them and listen to them. Because attackers use the same techniques, enjoy the rapport but keep your decisions separate from it.",
+"signs": [
+"The conversation opening up once common ground is found",
+"Pace and tone of voice converging"
+],
+"examples": [
+"At a party: finding a shared interest in architecture",
+"Work: the other side quickly adopting your jargon (careful!)"
+],
+"counter": [
+"Be genuinely curious",
+"Match their pace, but don't imitate",
+"Find the common ground and ask about it"
+],
+"ethics": "Rapport is a bond when sincere and manipulation when instrumental.",
+"mistakes": [
+"Mechanical mirroring"
+],
+"quiz": {
+"q": "What is the foundation of rapport?",
+"options": [
+"Ready-made lines",
+"Genuine interest and listening",
+"Flattery",
+"Talking fast"
+],
+"a": 1,
+"why": "According to Hadnagy, genuine interest and listening are the foundation of rapport."
+},
+"formula": null
+},
+"as_enter_spirit": {
+"title": "Enter their spirit",
+"what": "One of the steps in Greene's process: attuning yourself to the other person's mood and world.",
+"why": "People lower their defences when they feel understood. The line is here: the difference between sincere curiosity and calculated mirroring shows in consistency over time.",
+"signs": [
+"Extremely fast and flawless attunement to you (be careful at work)",
+"Interests suddenly matching 'exactly'"
+],
+"examples": [
+"Kadıköy: genuine curiosity about the genre she is reading",
+"Sales: an adviser who agrees with every idea the client has"
+],
+"counter": [
+"Keep your curiosity sincere",
+"If you disagree, say so politely; that builds trust"
+],
+"ethics": "",
+"mistakes": [
+"Agreeing with everything"
+],
+"quiz": {
+"q": "What separates sincere attunement from calculated mirroring?",
+"options": [
+"Speed",
+"Consistency over time",
+"Tone of voice",
+"Word choice"
+],
+"a": 1,
+"why": "Calculated mirroring becomes inconsistent over time."
+},
+"formula": null
+}
+}

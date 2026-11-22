@@ -31,11 +31,34 @@ export type ScenarioView = {
   cast_id?: string; place_id?: string; user_brief?: string; figure?: number | null;
   negotiation?: { unit: string; player_wants: "high" | "low"; player_target: number; player_reservation: number; npc_anchor: number };
 };
-export type Clip = { id: string; url: string; tags: string[]; title: string; frame?: string };
+export type Clip = { id: string; url: string; tags: string[]; title: string; frame?: string; classes?: string[] };
 export type Figure = { id: number; label: string; name: string; gender: "m" | "f" | null; enabled: boolean; count: number; usable: number;
   tags: Record<string, number>; thumb: string; coverage: number };
 export type ClipOverview = { figures: Figure[]; total: number; usable: number; hits: { file: string; clips: number }[]; dirs: string[];
   scanned_files: number; at?: string; pins: Record<string, number>; chosen_dirs: string[] };
+// Figure labels and clip titles come from the Sherlock Gym catalogue in Turkish. In English the label is
+// translated word by word and a clip is named by its movement class (e.g. CROSSING_ARMS → "Crossing arms").
+const FIG_WORDS: [RegExp, string][] = [[/kadın/gi, "Woman"], [/erkek/gi, "Man"], [/açık mavi/gi, "light blue"], [/deve tüyü/gi, "camel"],
+  [/lacivert/gi, "navy"], [/çiçekli/gi, "floral"], [/takım/gi, "suit"], [/bluz/gi, "blouse"], [/kot/gi, "denim"], [/ceket/gi, "jacket"],
+  [/yeşil/gi, "green"], [/kazak/gi, "sweater"], [/palto/gi, "coat"], [/gri/gi, "grey"], [/tişört/gi, "T-shirt"], [/gömlek/gi, "shirt"],
+  [/siyah/gi, "black"], [/bordo/gi, "burgundy"], [/elbise/gi, "dress"], [/beyaz/gi, "white"], [/kırmızı/gi, "red"], [/mavi/gi, "blue"],
+  [/kahverengi/gi, "brown"], [/bej/gi, "beige"], [/pembe/gi, "pink"], [/sarı/gi, "yellow"], [/mor/gi, "purple"], [/turuncu/gi, "orange"],
+  [/etek/gi, "skirt"], [/pantolon/gi, "trousers"], [/figür/gi, "Figure"]];
+export function figLabel(label: string | undefined | null, lang: Lang) {
+  if (!label || lang === "tr") return label || "";
+  let out = label;
+  for (const [re, en] of FIG_WORDS) out = out.replace(re, en);
+  return out;
+}
+const humanClass = (k: string) => k.charAt(0) + k.slice(1).toLowerCase().replace(/_/g, " ");
+export function clipName(c: { title?: string; classes?: string[]; tags?: string[]; key?: string } | null | undefined, lang: Lang) {
+  if (!c) return "";
+  if (lang === "tr") return c.title || (c.tags || []).join(", ") || c.key || "";
+  if (c.classes && c.classes.length) return c.classes.slice(0, 2).map(humanClass).join(" · ");
+  if (c.tags && c.tags.length) return c.tags.slice(0, 2).map((t) => humanClass(t.toUpperCase())).join(" · ");
+  return c.title || c.key || "";
+}
+
 export type Section = { key: string; title: string; body: string };
 export type Passage = { chunk_id: number; book: string; chapter: string; evidence_type: string; excerpt: string };
 export type Scores = Record<"objective" | "composure" | "relationship" | "calibration" | "information" | "manipulation_resistance" | "total", number>;
@@ -79,7 +102,7 @@ export const api = {
   studioSuggest: (b: { lang: Lang; cast_id?: string; place_id?: string; category?: string; hint?: string }) => req<{ suggestions: any[]; mode: string; warning?: string }>("POST", "/api/studio/suggest", b),
   studioBuild: (b: { lang: Lang; text?: string; suggestion?: any; cast_id?: string; place_id?: string; category?: string; difficulty?: number; offline?: boolean }) => req<ScenarioView | GenFail>("POST", "/api/studio/build", b),
   compose: (b: { text: string; lang: Lang; offline?: boolean; category?: string; difficulty?: number }) => req<(ScenarioView & { plan?: any }) | GenFail>("POST", "/api/scenarios/compose", b),
-  diagnostics: () => req<any>("GET", "/api/diagnostics"),
+  diagnostics: (lang: Lang = "tr") => req<any>("GET", `/api/diagnostics?lang=${lang}`),
   genStart: (b: any) => req<{ id: string; stages: string[] }>("POST", "/api/gen/start", b),
   genJob: (id: string) => req<any>("GET", `/api/gen/job/${id}`),
   branch: (sid: string, turn: number) => req<Session>("POST", `/api/session/${sid}/branch`, { turn }),

@@ -1,6 +1,6 @@
 // Studio panel: the real-person figures found in the Sherlock Gym clip catalogue on this PC.
 import { useEffect, useState } from "react";
-import { api, hf, type ClipOverview } from "../api";
+import { api, hf, type ClipOverview, figLabel } from "../api";
 import { Spinner } from "./common";
 
 const TAG_TR: Record<string, string> = {
@@ -67,7 +67,7 @@ export default function FiguresPanel({ lang }: { lang: "tr" | "en" }) {
                 onMouseLeave={(e) => e.currentTarget.pause()} />
               <div className="meta">
                 <div className="row between"><b>#{f.id}</b><span className="dim">{f.usable}/{f.count}</span></div>
-                <div className="dim" style={{ fontSize: 11, height: 28, overflow: "hidden" }}>{f.label}</div>
+                <div className="dim" style={{ fontSize: 11, height: 28, overflow: "hidden" }}>{figLabel(f.label, lang)}</div>
                 <input className="in" style={{ padding: "3px 6px", fontSize: 12, margin: "4px 0" }} placeholder={tr ? "Ad (isteğe bağlı)" : "Name (optional)"}
                   defaultValue={f.name} onBlur={(e) => e.target.value !== f.name && edit(f.id, { name: e.target.value })} />
                 <div className="row between">

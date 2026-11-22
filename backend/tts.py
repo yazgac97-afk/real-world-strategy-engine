@@ -19,7 +19,7 @@ import urllib.request
 import db
 import turkish
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.environ.get("RWSE_HOME") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CACHE = os.path.join(os.environ.get("RWSE_DATA") or os.path.join(ROOT, "data"), "media", "tts_cache")
 
 ENV_KEYS = {"azure": ["AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION"], "elevenlabs": ["ELEVENLABS_API_KEY"],

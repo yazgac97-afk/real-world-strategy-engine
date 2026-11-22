@@ -29,7 +29,7 @@ export default function Home() {
       {err && <div className="err" style={{ margin: "10px 0" }}>{err}</div>}
       {live && (
         <div className="card click continue-card" style={{ marginBottom: 18 }} role="button" tabIndex={0} onClick={() => go("sim")} onKeyDown={(e) => e.key === "Enter" && go("sim")}>
-          <div className="img" style={{ backgroundImage: session!.scenario.media?.portrait ? `url(${hf(session!.scenario.media.portrait)})` : undefined }} />
+          <div className="img" data-initial={(session!.scenario.npc?.name || "?").slice(0, 1)}><i style={{ backgroundImage: session!.scenario.media?.portrait ? `url(${hf(session!.scenario.media.portrait)})` : undefined }} /></div>
           <div className="b">
             <div className="eyebrow">{tr ? "Devam eden sahne" : "Scene in progress"}</div>
             <div className="h3" style={{ marginTop: 4 }}>{L(session!.scenario.title, lang)}</div>

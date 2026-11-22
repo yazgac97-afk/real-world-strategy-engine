@@ -14,7 +14,7 @@ export default function Diagnostics() {
   const [test, setTest] = useState<any>(null);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const tr = lang === "tr";
-  const load = () => api.diagnostics().then(setD).catch((e) => setD({ error: e.message }));
+  const load = () => api.diagnostics(lang).then(setD).catch((e) => setD({ error: e.message }));
   useEffect(() => {
     load();
     const upd = () => setVoices(browserVoices("tr"));

@@ -69,7 +69,7 @@ def main():
         jar = http.cookiejar.CookieJar()
         ph = urllib.request.build_opener(noproxy, urllib.request.HTTPCookieProcessor(jar))
         st, body = req(ph, base + f"/pair?code={code}")
-        check("LAN: right code pairs (cookie set, app page served)", st == 200 and "<title>Real World Strategy Engine" in body and len(jar) == 1, st)
+        check("LAN: right code pairs (cookie set, app page served)", st == 200 and 'id="root"' in body and len(jar) == 1, st)
         st, _ = req(ph, base + "/api/status")
         check("LAN: paired phone can use the API", st == 200, st)
         st, body = req(ph, base + "/api/session/start", "POST", {"scenario_id": "I2_kadikoy_book", "lang": "tr"})

@@ -5,7 +5,8 @@ import re
 import urllib.error
 import urllib.request
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+# RWSE_HOME: the folder holding .env and books/ (the desktop app sets it to %LOCALAPPDATA%\\StratejiMotoru)
+ROOT = os.environ.get("RWSE_HOME") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 
 SYSTEM_KEY = os.environ.get("ANTHROPIC_API_KEY")   # a key set in Windows environment variables (may be stale)

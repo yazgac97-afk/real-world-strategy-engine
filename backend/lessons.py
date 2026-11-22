@@ -170,14 +170,14 @@ def academy(lang="tr"):
                 continue
             used.add(k)
             p = prog.get(f"core:{k}:q0")
-            items.append({"id": k, "title": v["title"], "done": bool(p and p["correct"])})
+            items.append({"id": k, "title": deep_content.title(k, lang), "done": bool(p and p["correct"])})
         core.append({"group": label, "items": items})
     due = db.q("SELECT COUNT(*) AS n FROM progress WHERE due>0 AND due<=?", (time.time(),), one=True)["n"]
     return {"books": out, "core": core, "job": job_status(), "due": due}
 
 
-def core(cid):
-    d = deep_content.get(cid)
+def core(cid, lang="tr"):
+    d = deep_content.get(cid, lang)
     if not d:
         raise KeyError("not found")
     k = knowledge.get(cid)
@@ -213,7 +213,7 @@ def review(lang="tr", limit=20):
         try:
             if iid.startswith("core:"):
                 _, cid, q = iid.split(":")
-                d = deep_content.get(cid)
+                d = deep_content.get(cid, lang)
                 items.append({"item_id": iid, "source": d["title"], "quiz": d["quiz"]})
             elif iid.startswith("ch"):
                 head, q = iid.split(":")
