@@ -35,6 +35,27 @@ jobs:
           Get-Content "$env:RUNNER_TEMP\selftest.json"
           if (Test-Path "$env:RUNNER_TEMP\rwse\logs\desktop.log") { Get-Content "$env:RUNNER_TEMP\rwse\logs\desktop.log" -Tail 30 }
           if ($p.ExitCode -ne 0) { throw "self-test failed (exit $($p.ExitCode))" }
+      - name: Window smoke test (Edge app window opens; closing it stops the engine)
+        shell: pwsh
+        run: |
+          $env:RWSE_HOME = "$env:RUNNER_TEMP\rwse2"
+          $env:RWSE_DATA = "$env:RUNNER_TEMP\rwse2\data"
+          $p = Start-Process -FilePath "desktop\dist\StratejiMotoru.exe" -PassThru
+          $st = $null
+          for ($i = 0; $i -lt 40 -and -not $st; $i++) { Start-Sleep 1; try { $st = Invoke-RestMethod http://127.0.0.1:8765/api/status -TimeoutSec 2 } catch {} }
+          if (-not $st) { throw "engine did not answer on 8765" }
+          "engine: v$($st.version)"
+          $edge = $null
+          for ($i = 0; $i -lt 30 -and -not $edge; $i++) { Start-Sleep 1; $edge = Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like "*window-profile*" } }
+          if (-not $edge) { throw "app window (Edge --app) did not start" }
+          "app window processes: $(@($edge).Count)"
+          ($edge | Select-Object -First 1).CommandLine
+          Start-Sleep 8
+          $edge | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+          if (-not $p.WaitForExit(90000)) { throw "launcher kept running after the window closed" }
+          "launcher exited with $($p.ExitCode) after the window closed"
+          try { Invoke-RestMethod http://127.0.0.1:8765/api/status -TimeoutSec 2; throw "engine still running" } catch { "engine stopped" }
+          if (Test-Path "$env:RUNNER_TEMP\rwse2\logs\desktop.log") { Get-Content "$env:RUNNER_TEMP\rwse2\logs\desktop.log" -Tail 15 }
       - uses: actions/upload-artifact@v4
         with:
           name: StratejiMotoru-windows
