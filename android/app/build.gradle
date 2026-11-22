@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.eray.rwse'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.eray.rwse'
+        minSdk 24
+        targetSdk 34
+        versionCode 6
+        versionName '6.0.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Sideloaded personal app: the release build is signed with the local debug key so it installs directly.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+// No third-party libraries: only the Android framework (WebView, TextToSpeech, SpeechRecognizer).

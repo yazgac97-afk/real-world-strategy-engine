@@ -1,0 +1,14 @@
+# secrets & personal data — never commit
+.env
+data/
+books/*.epub
+books/*.pdf
+# build / caches
+frontend/node_modules/
+__pycache__/
+*.pyc
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk

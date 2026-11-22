@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bağlantı</title>
+<style>
+  :root { --bg:#0b0b0c; --panel:#141416; --line:#2a2a2d; --text:#ece6da; --muted:#9a9488; --gold:#b89a5e; --gold2:#d8bd84; --bad:#c27a6e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+  main { padding: 34px 24px 24px; max-width: 520px; width:100%; margin:0 auto; flex:1; }
+  .eyebrow { font-size:11px; letter-spacing:2.4px; text-transform:uppercase; color:var(--gold); }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight:400; font-size:34px; line-height:1.12; margin:8px 0 6px; }
+  p.lead { color:var(--muted); margin:0 0 26px; font-size:15px; }
+  label { display:block; font-size:12px; letter-spacing:1.6px; text-transform:uppercase; color:var(--muted); margin:18px 0 6px; }
+  input { width:100%; font-size:20px; padding:14px 14px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; outline:none; }
+  input:focus { border-color: var(--gold); }
+  input.code { letter-spacing:8px; font-family: ui-monospace, monospace; }
+  button { width:100%; margin-top:26px; min-height:56px; font-size:18px; font-weight:600; color:#15120c; background:var(--gold); border:0; border-radius:8px; }
+  button:active { background: var(--gold2); }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); margin-top:12px; font-weight:500; }
+  .msg { margin-top:18px; padding:12px 14px; border-radius:8px; font-size:14px; display:none; }
+  .msg.err { display:block; background:rgba(194,122,110,.12); border:1px solid rgba(194,122,110,.45); color:#f0d9d3; }
+  .msg.info { display:block; background:rgba(184,154,94,.08); border:1px solid rgba(184,154,94,.3); }
+  .help { color:var(--muted); font-size:13px; margin-top:30px; border-top:1px solid var(--line); padding-top:16px; }
+  .help ol { padding-left:18px; margin:6px 0; } .help li { margin:4px 0; }
+  .mono { font-family: ui-monospace, monospace; color: var(--gold2); }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow" lang="en">Real World Strategy Engine</div>
+  <h1>Bilgisayarına bağlan.</h1>
+  <p class="lead">Sahneler, AI ve figürler bilgisayarında çalışır; bu uygulama onları telefonda tam ekran, sesli ve mikrofonlu açar.</p>
+
+  <form id="f" autocomplete="off">
+    <label for="addr">Bilgisayarın adresi</label>
+    <input id="addr" inputmode="url" placeholder="192.168.1.20:8765" required>
+    <label for="code">Eşleşme kodu (ilk bağlantıda)</label>
+    <input id="code" class="code" inputmode="numeric" maxlength="6" placeholder="••••••">
+    <button id="go" type="submit">Bağlan</button>
+    <button id="forget" class="ghost" type="button">Kayıtlı adresi unut</button>
+  </form>
+  <div id="msg" class="msg"></div>
+
+  <div class="help">
+    <b style="color:var(--text)">İlk kurulum</b>
+    <ol>
+      <li>Bilgisayarda <span class="mono">Baslat_Telefon.bat</span> dosyasını çalıştır.</li>
+      <li>Siyah pencerede yazan <b>Adres</b> ve 6 haneli <b>Eşleşme kodu</b>nu buraya gir (Ayarlar › Telefon kartında da yazar).</li>
+      <li>Windows Güvenlik Duvarı sorarsa <b>Özel ağlar</b> için izin ver. Telefon ve bilgisayar aynı Wi-Fi'de olmalı.</li>
+    </ol>
+  </div>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = "rwse.android.addr", PAIRED = "rwse.android.paired";
+  function norm(a) {
+    a = (a || "").trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+    if (!a) return "";
+    if (!/:\d+$/.test(a)) a += ":8765";
+    return a;
+  }
+  function show(t, cls) { var m = $("msg"); m.className = "msg " + cls; m.textContent = t; }
+  function connect(addr, code) {
+    // If the PC does not answer, the app returns here with #unreachable (WebViewClient.onReceivedError).
+    show("Bağlanıyor… " + addr, "info");
+    localStorage.setItem(KEY, addr);
+    if (code) { localStorage.setItem(PAIRED, "1"); location.href = "http://" + addr + "/pair?code=" + encodeURIComponent(code); }
+    else location.href = "http://" + addr + "/";
+  }
+  var saved = localStorage.getItem(KEY) || "";
+  $("addr").value = saved;
+  $("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var a = norm($("addr").value), c = $("code").value.replace(/\D/g, "");
+    if (!a) { show("Adresi gir (ör. 192.168.1.20:8765).", "err"); return; }
+    if (c && c.length !== 6) { show("Kod 6 haneli olmalı.", "err"); return; }
+    if (!c && !localStorage.getItem(PAIRED)) { show("İlk bağlantıda eşleşme kodunu da gir.", "err"); return; }
+    connect(a, c);
+  });
+  $("forget").addEventListener("click", function () {
+    localStorage.removeItem(KEY); localStorage.removeItem(PAIRED); $("addr").value = ""; $("code").value = "";
+    show("Kayıt silindi.", "info");
+  });
+  var h = location.hash;
+  if (h === "#unreachable") show("Bilgisayara ulaşılamadı. Baslat_Telefon.bat açık mı, telefon aynı Wi-Fi'de mi, güvenlik duvarı izin verdi mi? Adres doğruysa tekrar Bağlan'a bas.", "err");
+  else if (saved && localStorage.getItem(PAIRED) && h !== "#manual") connect(saved, "");
+})();
+</script>
+</body>
+</html>
