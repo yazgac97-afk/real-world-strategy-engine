@@ -117,7 +117,7 @@ def info(port):
 
 
 REMOTE_BLOCKED = {("POST", "/api/shutdown"), ("GET", "/api/logs"), ("POST", "/api/logs/clear"), ("GET", "/api/phone"),
-                  ("POST", "/api/phone/reset")}
+                  ("POST", "/api/phone/reset"), ("POST", "/api/scene-videos")}
 KEY_FIELDS = ("api_key", "anthropic_key", "azure_key", "elevenlabs_key", "openai_key", "google_key")
 
 PAIR_PAGE = """<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

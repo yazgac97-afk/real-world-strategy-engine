@@ -11,6 +11,7 @@ import { loadVoiceCfg, makeRecognizer, saveVoiceCfg, speakNPC, stopSpeaking, stt
 import { Bar, MetricsTable } from "../ui/common";
 import { Tex } from "../ui/Math";
 import RealStage, { type Phase } from "../ui/RealStage";
+import SceneVideoStage, { pickBeat } from "../ui/SceneVideoStage";
 import { useShortcuts } from "../ui/shortcuts";
 
 // three.js loads only when the 3D view is actually used
@@ -18,6 +19,16 @@ const World = lazy(() => import("../three/World").then((m) => ({ default: m.Worl
 const MOVE_ORDER = ["ask_question", "request_evidence", "challenge", "set_boundary", "empathize", "reframe", "propose", "make_offer",
   "accept_offer", "stay_silent", "change_topic", "concede", "seek_help", "walk_away"];
 const TONES = ["calm", "warm", "playful", "firm", "assertive", "aggressive"];
+// Bandersnatch-style decision moments: natural phrasing of a move for the choice cards
+const CHOICE: Record<string, [string, string]> = {
+  ask_question: ["Merakla soru sor", "Ask with curiosity"], empathize: ["Onu anla, duygusunu yansıt", "Show you get how she feels"],
+  reframe: ["Konuyu başka bir açıdan aç", "Open it from another angle"], propose: ["Somut bir öneri yap", "Make a concrete suggestion"],
+  make_offer: ["Teklif ver", "Make an offer"], stay_silent: ["Sessiz kal, alan bırak", "Stay quiet, give space"],
+  change_topic: ["Konuyu değiştir", "Change the subject"], challenge: ["Nazikçe itiraz et", "Push back gently"],
+  set_boundary: ["Sınırını söyle", "State your boundary"], request_evidence: ["Kanıt iste", "Ask for evidence"], concede: ["Taviz ver", "Concede"],
+  walk_away: ["Kibarca çekil", "Step back gracefully"], seek_help: ["Yardım iste", "Get help"], accept_offer: ["Teklifi kabul et", "Accept the offer"],
+};
+const DECISION_SECONDS = 12;
 type Mode = "cinematic" | "tactical" | "analyst";
 const lsGet = (k: string, d: any) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
 const lsSet = (k: string, v: any) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } };
@@ -28,7 +39,13 @@ export default function Simulation() {
   const [mode, setModeS] = useState<Mode>(lsGet("rwse.mode", "cinematic"));
   const [sheet, setSheet] = useState(false);
   const setMode = (m: Mode) => { setModeS(m); lsSet("rwse.mode", m); setSheet(m !== "cinematic"); };
-  const [view, setView] = useState<"real" | "cine" | "3d">(lsGet("rwse.view", "real"));
+  const [view, setViewS] = useState<"auto" | "scene" | "real" | "cine" | "3d">("auto");
+  const setView = (v: "scene" | "real" | "cine" | "3d") => { setViewS(v); lsSet("rwse.view", v); };
+  const [bands, setBandsS] = useState<boolean>(lsGet("rwse.bands", true));
+  const setBands = (v: boolean) => { setBandsS(v); lsSet("rwse.bands", v); };
+  const [decision, setDecision] = useState<{ at: number; key: string } | null>(null);
+  const [now, setNow] = useState(Date.now());
+  const [freshUntil, setFreshUntil] = useState(0);
   const [figs, setFigs] = useState<Figure[]>([]);
   const [voiceMap, setVoiceMap] = useState<Record<string, any>>({});
   const [realFailed, setRealFailed] = useState(false);
@@ -63,7 +80,42 @@ export default function Simulation() {
     api.characters().then((r: any) => setVoiceMap(Object.fromEntries((r.characters || []).filter((c: any) => c.voice).map((c: any) => [c.id, c.voice])))).catch(() => {});
   }, []);
   const s = session;
-  useEffect(() => { if (s) setNotesS(lsGet("rwse.notes." + s.id, "")); }, [s?.id]);
+  useEffect(() => { if (s) setNotesS(lsGet("rwse.notes." + s.id, "")); setViewS("auto"); setDecision(null); }, [s?.id]);
+  useEffect(() => { setFreshUntil(Date.now() + 4500); }, [s?.transcript.length]);
+  // a decision moment opens when the character has finished her line
+  const wasSpeaking = useRef(false);
+  const decisionPicks = useRef<string[]>([]);
+  const actRef = useRef<(m: string) => void>(() => {});
+  useEffect(() => {
+    if (!decision) return;
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      // digits go to the choices unless the person is already writing something
+      if (t && (t.tagName === "TEXTAREA" || t.isContentEditable || (t.tagName === "INPUT" && ((t as HTMLInputElement).value || (t as HTMLInputElement).type !== "text")))) return;
+      const i = ["1", "2", "3"].indexOf(e.key);
+      if (i >= 0 && decisionPicks.current[i]) { e.preventDefault(); actRef.current(decisionPicks.current[i]); }
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, [decision]);
+  useEffect(() => {
+    if (wasSpeaking.current && !speaking && s && s.status === "active" && bands && !auto && s.transcript.length >= 1)
+      setDecision({ at: Date.now(), key: s.id + ":" + s.transcript.length });
+    if (speaking) setDecision(null);
+    wasSpeaking.current = speaking;
+  }, [speaking]);
+  // no voice (muted, or speech unavailable): open the moment shortly after her line appears
+  useEffect(() => {
+    if (!s || s.status !== "active" || !bands || auto || busy || s.transcript.length < 1) return;
+    const id = setTimeout(() => { if (!wasSpeaking.current) setDecision((d) => d || { at: Date.now(), key: s.id + ":" + s.transcript.length }); }, 1800);
+    return () => clearTimeout(id);
+  }, [s?.transcript.length, busy, bands, auto]);
+  useEffect(() => {
+    if (!decision) return;
+    const iv = setInterval(() => { const t = Date.now(); setNow(t); if (t - decision.at > DECISION_SECONDS * 1000) setDecision(null); }, 200);
+    return () => clearInterval(iv);
+  }, [decision]);
+  useEffect(() => { if (typing || listening || busy) setDecision(null); }, [typing, listening, busy]);
   useEffect(() => { if (s && (tab === "dossier")) api.dossier(s.id).then(setDossier).catch(() => {}); }, [s?.id, s?.transcript.length, tab]);
   const lastNpc = useMemo(() => [...(s?.transcript || [])].reverse().find((x) => x.role === "npc"), [s]);
   const lastPlayer = useMemo(() => [...(s?.transcript || [])].reverse().find((x) => x.role === "player"), [s]);
@@ -75,7 +127,11 @@ export default function Simulation() {
   const castClips: Record<string, string> = scMedia.clips || {};
   const castClip = (speaking && castClips.talking) || castClips[nonverbal.gesture] || castClips[nonverbal.posture] || castClips[nonverbal.expression] || castClips.default || "";
   const figure = s?.scenario.figure ?? null;
-  const vmode: "real" | "cine" | "3d" = view === "real" && figure && !realFailed ? "real" : view === "3d" ? "3d" : portrait ? "cine" : (figure && !realFailed ? "real" : "3d");
+  const sceneVideos: Record<string, string> = (scMedia as any).scene_videos || {};
+  const hasScene = Object.keys(sceneVideos).length > 0;
+  const wantView = view === "auto" ? (hasScene ? "scene" : lsGet("rwse.view", "real")) : view;
+  const vmode: "scene" | "real" | "cine" | "3d" = wantView === "scene" && hasScene ? "scene"
+    : wantView === "real" && figure && !realFailed ? "real" : wantView === "3d" ? "3d" : portrait ? "cine" : (figure && !realFailed ? "real" : "3d");
   const engagement = s?.mood?.engagement;
   const connMood = s?.scenario.win.type === "connection" ? (engagement === "high" ? "interested" : engagement === "low" ? "cold" : "neutral") : null;
   const voiceFor = (): string | undefined => (figure && voiceMap[`fig${figure}`]?.voice) || (s?.scenario.cast_id && voiceMap[s.scenario.cast_id]?.voice) || undefined;
@@ -110,7 +166,7 @@ export default function Simulation() {
   // ------- actions
   const act = async (move: string, explicitText?: string) => {
     if (!s || busy || s.status !== "active") return;
-    setBusy(true); setErr(""); stopSpeaking(); setShowChoices(false);
+    setBusy(true); setErr(""); stopSpeaking(); setShowChoices(false); setDecision(null);
     const val = offer.trim() ? parseFloat(offer.replace(",", ".")) : null;
     try {
       const r: Session = await api.turn(s.id, { move, tone, text: explicitText ?? (move === "stay_silent" ? "" : text),
@@ -119,6 +175,7 @@ export default function Simulation() {
       if (r.last?.tactics?.length) setTacticLog((p) => [...r.last!.tactics, ...p].slice(0, 6));
     } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
   };
+  actRef.current = (m: string) => { act(m); };
   const end = async () => {
     if (!s) return; setBusy(true); stopSpeaking(); setAuto(false);
     try { setSession(await api.end(s.id)); if (mode !== "cinematic") { setModeS("analyst"); setTab("result"); } } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
@@ -192,11 +249,16 @@ export default function Simulation() {
       <section className="scene" aria-label={tr ? "Sahne" : "Scene"}
         onTouchStart={(e) => { touchY.current = e.touches[0].clientY; }}
         onTouchEnd={(e) => { if (touchY.current !== null && touchY.current - e.changedTouches[0].clientY > 80) { setSheet(true); if (mode === "cinematic") setModeS("tactical"); } touchY.current = null; }}>
+        {vmode === "scene" && (
+          <SceneVideoStage videos={sceneVideos} placeImage={scMedia.place_image} label={mode !== "cinematic"} lang={lang}
+            beat={pickBeat({ phase, nonverbal, engagement, turns: s.tree.length, ended: s.status === "ended", outcome: s.outcome?.type,
+              lastTone: tone, fresh: Date.now() < freshUntil })} />
+        )}
         {vmode === "real" && figure && (
           <RealStage figure={figure} nonverbal={nonverbal} turnKey={`${s.id}:${figure}:${s.transcript.length}`} phase={phase} placeImage={scMedia.place_image}
             npcName={sc.npc.name} connection={connMood} showLabel={mode !== "cinematic"} lang={lang} onFail={() => setRealFailed(true)} />
         )}
-        {vmode !== "real" && (
+        {(vmode === "cine" || vmode === "3d") && (
           <div className="stage">
             {!(vmode === "cine" && scMedia.place_image) && <Suspense fallback={null}><World env={sc.environment} look={sc.npc.look} gender={sc.npc.gender} nonverbal={nonverbal} speaking={speaking} stress={stress}
               glbUrl={media?.glb} backdropUrl={envMedia?.backdrop} envGlbUrl={envMedia?.glb} hideNpc={vmode === "cine"} /></Suspense>}
@@ -222,6 +284,7 @@ export default function Simulation() {
             {modeBtn("cinematic", "C", tr ? "Sinematik" : "Cinematic")}{modeBtn("tactical", "T", tr ? "Taktik" : "Tactical")}{modeBtn("analyst", "A", tr ? "Analist" : "Analyst")}
           </div>
           <div className="seg" role="group" aria-label={tr ? "Görüntü" : "View"}>
+            {hasScene && <button className={vmode === "scene" ? "on" : ""} onClick={() => setView("scene")} title={tr ? "Bu sahne için üretilmiş videolar" : "Videos made for this scene"}>{tr ? "Sahne" : "Scene"}</button>}
             {figure && <button className={vmode === "real" ? "on" : ""} onClick={() => { setRealFailed(false); setView("real"); lsSet("rwse.view", "real"); }} title={tr ? "Gerçek insan video klipleri (Higgsfield figürleri)" : "Real-person clips (Higgsfield figures)"}>Video</button>}
             {portrait && <button className={vmode === "cine" ? "on" : ""} onClick={() => { setView("cine"); lsSet("rwse.view", "cine"); }}>{tr ? "Portre" : "Portrait"}</button>}
             <button className={vmode === "3d" ? "on" : ""} onClick={() => { setView("3d"); lsSet("rwse.view", "3d"); }}>3D</button>
@@ -239,6 +302,7 @@ export default function Simulation() {
               <label className="row between"><span>{tr ? "Altyazı" : "Subtitles"}</span><input type="checkbox" checked={subs.on} onChange={(e) => setSubs({ on: e.target.checked })} /></label>
               <label className="row between"><span>{tr ? "Konuşanı göster" : "Speaker label"}</span><input type="checkbox" checked={subs.who} onChange={(e) => setSubs({ who: e.target.checked })} /></label>
               <label className="row between"><span>{tr ? "Kendi cümlelerim" : "My own lines"}</span><input type="checkbox" checked={subs.player} onChange={(e) => setSubs({ player: e.target.checked })} /></label>
+              <label className="row between"><span>{tr ? "Seçim anları (süreli)" : "Timed decision moments"}</span><input type="checkbox" checked={bands} onChange={(e) => setBands(e.target.checked)} /></label>
               <label className="row between"><span>{tr ? "Boyut" : "Size"}</span><input type="range" min={14} max={30} value={subs.size} onChange={(e) => setSubs({ size: +e.target.value })} style={{ width: 110 }} /></label>
               <div className="note">{tr ? `Altyazı dili konuşmanın dilidir (${lang.toUpperCase()}); dili Ayarlar'dan değiştir.` : `Subtitle language = conversation language (${lang.toUpperCase()}).`}</div>
             </div>
@@ -278,6 +342,26 @@ export default function Simulation() {
             </div>
           </div>
         )}
+
+        {decision && s.status === "active" && !showChoices && (() => {
+          const ranked = (s.options || []).map((o) => o.move).filter((m) => moves.includes(m) && m !== "walk_away");
+          const picks = [...ranked.slice(0, 2), moves.includes("walk_away") ? "walk_away" : ranked[2]].filter(Boolean) as string[];
+          decisionPicks.current = picks;
+          const left = Math.max(0, DECISION_SECONDS - (now - decision.at) / 1000);
+          return (
+            <div className="decision" role="group" aria-label={tr ? "Karar anı" : "Decision moment"}>
+              <div className="dq">{tr ? "Ne yaparsın?" : "What do you do?"} <span className="note">{tr ? "ya da kendi cümleni söyle" : "or say it in your own words"}</span></div>
+              <div className="dopts">
+                {picks.map((m, i) => (
+                  <button key={m} className="dopt" onClick={() => act(m)} title={`${i + 1}`}>
+                    <kbd>{i + 1}</kbd><span>{sc.win.type === "connection" && m === "propose" ? moveName(m) : (CHOICE[m]?.[tr ? 0 : 1] || moveName(m))}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="dbar"><i style={{ width: `${(left / DECISION_SECONDS) * 100}%` }} /></div>
+            </div>
+          );
+        })()}
 
         <div className="ov bc">
           {subs.on && subs.player && playerIsLast && lastPlayer?.text && (

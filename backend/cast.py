@@ -3,6 +3,9 @@ Descriptions are taken from the original generation prompts. Images stream from 
 locally by the /api/hf proxy, so after first view they also work offline.
 User edits (names, roles, video clips per expression) are stored in the settings table and merged on top."""
 import copy
+import json
+import urllib.parse
+import os
 
 import db
 
@@ -159,5 +162,47 @@ def apply_to_scenario(sc, cast_id=None, place_id=None):
     if p:
         sc["place_id"] = p["id"]
     sc["media"] = {"portrait": c["image"] if c else None, "clips": (c or {}).get("clips", {}),
-                   "place_image": p["image"] if p else None, "place_name": p["name"] if p else None}
+                   "place_image": p["image"] if p else None, "place_name": p["name"] if p else None,
+                   "scene_videos": scene_videos(sc["id"].split("~")[0])}
     return sc
+
+
+# ---------------------------------------------------------------- scene videos (Bandersnatch-style)
+# Per-scenario clips made in Higgsfield for one character in one place. Keys are "beats" the simulation picks from the
+# character's state each turn: default, neutral, listening, talking, smile, laugh, thinking, closed, back_to_book, yes.
+SCENE_BEATS = ["default", "neutral", "listening", "talking", "smile", "laugh", "thinking", "closed", "back_to_book", "yes"]
+_SV_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scene_videos.json")
+
+
+def _scene_video_table():
+    out = {}
+    try:
+        with open(_SV_FILE, encoding="utf-8") as f:
+            out.update(json.load(f))
+    except Exception:
+        pass
+    try:
+        for k, v in (db.get_setting("scene_videos", {}) or {}).items():   # clips added from the app override the bundled list
+            out.setdefault(k, {}).update(v)
+    except Exception:
+        pass
+    return out
+
+
+def scene_videos(scenario_id):
+    return {k: v for k, v in (_scene_video_table().get(scenario_id) or {}).items() if k in SCENE_BEATS and v}
+
+
+def set_scene_video(scenario_id, beat, url):
+    if beat not in SCENE_BEATS:
+        raise ValueError("unknown beat")
+    url = (url or "").strip()
+    if url and not (url.startswith("/media/") or (url.startswith("https://") and urllib.parse.urlparse(url).hostname in ALLOWED_HOSTS)):
+        raise ValueError("scene video must be a local /media/ file or a Higgsfield CDN https link")
+    t = db.get_setting("scene_videos", {}) or {}
+    if url:
+        t.setdefault(scenario_id, {})[beat] = url
+    else:
+        t.get(scenario_id, {}).pop(beat, None)
+    db.set_setting("scene_videos", t)
+    return scene_videos(scenario_id)

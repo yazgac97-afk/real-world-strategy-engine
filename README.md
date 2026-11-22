@@ -38,6 +38,18 @@ Kendi bilgisayarında çalışan bir strateji laboratuvarı. Higgsfield karakter
 - *The Art of Deception* (Patrick Gooch) bir **roman**. "Kurgu" etiketiyle tutuluyor, kavram kaynağı olarak kullanılmıyor.
 - Her kitap bir kanıt türüyle etiketli: tarihsel strateji, kuramsal çerçeve, deneysel bulgu, uygulayıcı tekniği, spekülatif yorum, kurgu.
 
+## v6.2 — Sahne videoları ve süreli seçim anları (Bandersnatch tarzı)
+
+- **Sahne videoları:** Bir senaryoya Higgsfield'da üretilmiş kısa klipler ("beat") bağlanabilir: `default, neutral, listening,
+  talking, smile, laugh, thinking, closed, back_to_book, yes`. Simülasyon her turda karakterin durumuna (beden dili, ilgi,
+  sonuç) göre uygun klibi seçer ve yumuşak geçişle oynatır; eksik klip varsa en yakın beat'e düşer. Replik uygulamanın sesiyle
+  okunur (dudak senkronu yok). Klip yoksa eski Portre / 3D görünümleri aynen çalışır.
+- **Klip bağlama:** `POST /api/scene-videos` `{scenario_id, beat, url}` — yalnızca bilgisayardan; adres ya `/media/...` yerel
+  dosya ya da Higgsfield CDN https linki olmalı (boş url klibi kaldırır). Dosyayla dağıtmak için `backend/scene_videos.json`.
+- **Seçim anları:** Karakter repliğini bitirince ekranda 12 saniyelik 2–3 seçenek açılır (1/2/3 tuşları ya da dokunma).
+  Serbest konuşma her zaman açık; süre dolunca seçenekler kaybolur, sahne kendi kendine ilerlemez. CC menüsünden kapatılabilir.
+- Durum: uygulama tarafı test klipleriyle denendi (masaüstü + mobil görünüm). Gerçek Higgsfield klipleri henüz bağlanmadı.
+
 ## v6.1 — Windows masaüstü uygulaması, tam Türkçe/İngilizce, yeni tanışma senaryoları
 
 **Masaüstü uygulaması (Windows):** Releases sayfasındaki `StratejiMotoru.exe`'yi indir, çift tıkla. Motor uygulamanın içinde çalışır ve arayüz kendi penceresinde açılır (Microsoft Edge'in "uygulama modu": adres çubuğu ve sekme yok, kendi simgesi ve profili). Pencereyi kapatınca motor da durur. Python ya da Node kurmak gerekmez.

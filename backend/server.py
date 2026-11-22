@@ -34,7 +34,7 @@ import time  # noqa: E402
 from vocab import BIASES, MOVES, TACTICS, TONES  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "6.1.0"
+VERSION = "6.2.0"
 PORT_IN_USE = [None]
 SERVER = [None]          # the running ThreadingHTTPServer (the desktop launcher stops it on exit)
 STATIC = os.path.join(HERE, "static")
@@ -284,6 +284,16 @@ def practice(h, q, b, cid):
     cat = "I" if cid.startswith("conn_") or cid.startswith("as_") else ("C" if "nego" in cid or "anchor" in cid else "D")
     return {"scenario_id": None, "category": cat, "concept": title,
             "brief": (f"Bu kavramı pratikte çalıştıracak gerçekçi bir sahne: {title}." if lang == "tr" else f"A realistic scene that trains this concept: {title}.")}
+
+
+@route("GET", r"/api/scene-videos")
+def scene_videos_all(h, q, b):
+    return {"beats": CAST.SCENE_BEATS, "videos": CAST._scene_video_table()}
+
+
+@route("POST", r"/api/scene-videos")
+def scene_videos_set(h, q, b):
+    return {"videos": CAST.set_scene_video(b["scenario_id"], b["beat"], b.get("url", ""))}
 
 
 @route("GET", r"/api/characters")
@@ -911,8 +921,25 @@ class Handler(BaseHTTPRequestHandler):
         ctype = mimetypes.guess_type(fp)[0] or "application/octet-stream"
         if fp.endswith(".glb"):
             ctype = "model/gltf-binary"
+        if base == MEDIA and (self.headers.get("Range") or "").startswith("bytes="):   # video seeking (WebView/Safari need 206)
+            size = os.path.getsize(fp)
+            a, _, z = self.headers["Range"][6:].partition("-")
+            try:
+                a = int(a or 0); z = min(int(z) if z else size - 1, size - 1)
+            except ValueError:
+                a, z = 0, size - 1
+            if a >= size or a > z:
+                self.send_response(416); self.send_header("Content-Range", f"bytes */{size}"); self.send_header("Content-Length", "0"); self.end_headers(); return
+            with open(fp, "rb") as f:
+                f.seek(a); data = f.read(z - a + 1)
+            self.send_response(206)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Range", f"bytes {a}-{z}/{size}")
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers(); self.wfile.write(data); return
         with open(fp, "rb") as f:
-            self._send(200, f.read(), ctype)
+            self._send(200, f.read(), ctype, {"Accept-Ranges": "bytes"} if base == MEDIA else None)
 
     def do_GET(self):
         self._dispatch("GET")

@@ -27,7 +27,7 @@ export type ScenarioView = {
   npc: { key: string; name: string; role: LText; gender: "m" | "f"; age: number; look: { skin: string; hair: string; outfit: string };
          voice: { pitch: number; rate: number }; opening: LText };
   hypotheses: { id: string; text: LText; prior: number }[]; cues: Record<string, LText>;
-  media?: { portrait?: string | null; clips?: Record<string, string>; place_image?: string | null; place_name?: LText | null };
+  media?: { portrait?: string | null; clips?: Record<string, string>; place_image?: string | null; place_name?: LText | null; scene_videos?: Record<string, string> };
   cast_id?: string; place_id?: string; user_brief?: string; figure?: number | null;
   negotiation?: { unit: string; player_wants: "high" | "low"; player_target: number; player_reservation: number; npc_anchor: number };
 };
@@ -108,6 +108,8 @@ export const api = {
   branch: (sid: string, turn: number) => req<Session>("POST", `/api/session/${sid}/branch`, { turn }),
   dossier: (sid: string) => req<any>("GET", `/api/session/${sid}/dossier`),
   practice: (cid: string, lang: Lang) => req<{ scenario_id: string | null; title?: string; concept?: string; category?: string; brief?: string }>("GET", `/api/practice/${cid}?lang=${lang}`),
+  sceneVideos: () => req<{ beats: string[]; videos: Record<string, Record<string, string>> }>("GET", "/api/scene-videos"),
+  sceneVideoSet: (scenario_id: string, beat: string, url: string) => req<any>("POST", "/api/scene-videos", { scenario_id, beat, url }),
   characters: () => req<{ characters: any[] }>("GET", "/api/characters"),
   phone: () => req<{ enabled: boolean; port: number; addresses: string[]; code: string | null }>("GET", "/api/phone"),
   phoneReset: () => req<{ enabled: boolean; port: number; addresses: string[]; code: string | null }>("POST", "/api/phone/reset", {}),
