@@ -877,13 +877,14 @@ class Handler(BaseHTTPRequestHandler):
         fp = os.path.join(cache_dir, hashlib.sha1(url.encode()).hexdigest() + ext)
         if not os.path.exists(fp):
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "RWSE/1.0"}), timeout=60) as r, open(fp + ".part", "wb") as f:
+                part = f"{fp}.{threading.get_ident()}.part"     # concurrent first requests for one clip must not share a temp file
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "RWSE/1.0"}), timeout=60) as r, open(part, "wb") as f:
                     while True:
                         chunk = r.read(1 << 16)
                         if not chunk:
                             break
                         f.write(chunk)
-                os.replace(fp + ".part", fp)
+                os.replace(part, fp)
             except Exception as e:
                 return self._send(502, {"error": f"fetch failed: {e}"})
         ctype = mimetypes.guess_type(fp)[0] or "application/octet-stream"

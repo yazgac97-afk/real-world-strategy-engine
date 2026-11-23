@@ -55,6 +55,12 @@ export default function SceneVideoStage({ videos, beat, placeImage, label, lang 
   const shown = resolveBeat(beat, videos);
   const url = shown ? hf(videos[shown]) : "";
 
+  // warm the local cache so switching beats doesn't wait for a download (the app caches Higgsfield clips on first fetch)
+  const allKey = Object.values(videos).join("|");
+  useEffect(() => {
+    Object.values(videos).forEach((u, i) => setTimeout(() => fetch(hf(u), { headers: { Range: "bytes=0-1" } }).catch(() => {}), 400 * i));
+  }, [allKey]);
+
   useEffect(() => {
     if (!url || url === cur.current) return;
     cur.current = url;

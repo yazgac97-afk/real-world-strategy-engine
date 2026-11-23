@@ -48,7 +48,7 @@ Kendi bilgisayarında çalışan bir strateji laboratuvarı. Higgsfield karakter
   dosya ya da Higgsfield CDN https linki olmalı (boş url klibi kaldırır). Dosyayla dağıtmak için `backend/scene_videos.json`.
 - **Seçim anları:** Karakter repliğini bitirince ekranda 12 saniyelik 2–3 seçenek açılır (1/2/3 tuşları ya da dokunma).
   Serbest konuşma her zaman açık; süre dolunca seçenekler kaybolur, sahne kendi kendine ilerlemez. CC menüsünden kapatılabilir.
-- Durum: uygulama tarafı test klipleriyle denendi (masaüstü + mobil görünüm). Gerçek Higgsfield klipleri henüz bağlanmadı.
+- Durum: I2 "Kadıköy'de kitap okuyan kadın" (Zeynep) için 10 klip Higgsfield Seedance 2.5 ile üretildi ve bağlandı. İlk açılışta klipler bir kez indirilip yerelde önbelleğe alınır.
 
 ## v6.1 — Windows masaüstü uygulaması, tam Türkçe/İngilizce, yeni tanışma senaryoları
 

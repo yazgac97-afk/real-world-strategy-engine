@@ -1,1 +1,14 @@
-{}
+{
+  "I2_kadikoy_book": {
+    "default": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_043351_d5c7120d-0816-4516-a1cb-50b434dc35e3.mp4",
+    "neutral": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_044018_d108852e-8c49-4033-ba41-966e34125820.mp4",
+    "listening": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_044545_f2b06e53-4edf-4fd6-90dc-7b2475b793b3.mp4",
+    "talking": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_045105_bc03701b-6c2d-47d7-bae4-d524286f6842.mp4",
+    "smile": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_045902_458ddb8f-903c-4baa-b043-c2c203e0f24e.mp4",
+    "laugh": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_050426_99bb9e24-e0af-4912-b061-13083dfffd71.mp4",
+    "thinking": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_051133_6faedacf-bed4-4acb-b7f1-ed51855f9e59.mp4",
+    "closed": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_051841_9cd89314-458c-4eee-8382-81d3089fb160.mp4",
+    "back_to_book": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_052548_7110db77-96ee-45c1-bc7b-f614782f1902.mp4",
+    "yes": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_053109_21a53590-b0a1-4a72-94f5-068dc3c01afc.mp4"
+  }
+}
