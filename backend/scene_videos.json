@@ -10,5 +10,17 @@
     "closed": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_051841_9cd89314-458c-4eee-8382-81d3089fb160.mp4",
     "back_to_book": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_052548_7110db77-96ee-45c1-bc7b-f614782f1902.mp4",
     "yes": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261123_053109_21a53590-b0a1-4a72-94f5-068dc3c01afc.mp4"
+  },
+  "C1_fee": {
+    "default": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261124_110420_f0a88322-6eba-483c-92a6-2b0caa132751.mp4",
+    "listening": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261124_111054_46a950bf-98b9-4d47-aa1e-2b7096732f19.mp4",
+    "talking": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261124_111642_d5f54e7a-922c-48c7-baa2-36df041cdaf9.mp4",
+    "smile": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261124_112647_1875c6d9-c117-4ee1-8e31-9ae3ac503443.mp4",
+    "closed": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261124_113408_2a235a1b-93b2-49ad-8e60-82e81305436a.mp4",
+    "yes": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261124_114126_4dc5549c-d1ba-468c-bf8f-3e70e347bf33.mp4",
+    "neutral": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261124_114839_fe3c5df8-4d47-4dc2-a846-280aa25f390e.mp4",
+    "laugh": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261124_115555_cd63f64c-e19b-4819-90da-148dfff3b7f7.mp4",
+    "thinking": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261124_120315_07cdeb6f-59ee-4076-bc9b-d06875dc111a.mp4",
+    "back_to_book": "https://d8j0ntlcm91z4.cloudfront.net/user_3M3iX8JKoTXoTQUAk4aPovDgiLl/hf_20261124_121036_c335d798-8799-4c2c-b412-3052d9406dd6.mp4"
   }
 }
