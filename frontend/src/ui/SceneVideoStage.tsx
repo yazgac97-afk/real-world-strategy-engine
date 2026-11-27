@@ -53,7 +53,12 @@ export default function SceneVideoStage({ videos, beat, placeImage, label, lang 
   const cur = useRef<string>("");
   const refs = [useRef<HTMLVideoElement>(null), useRef<HTMLVideoElement>(null)];
   const shown = resolveBeat(beat, videos);
-  const url = shown ? hf(videos[shown]) : "";
+  // alternate takes: each time a beat comes back, swap to its "_2" clip if the scenario has one
+  const takes = useRef<Record<string, number>>({});
+  const lastBeat = useRef<string | null>(null);
+  if (shown && shown !== lastBeat.current) { takes.current[shown] = (takes.current[shown] ?? -1) + 1; lastBeat.current = shown; }
+  const alt = shown && videos[shown + "_2"] && (takes.current[shown] ?? 0) % 2 === 1 ? shown + "_2" : shown;
+  const url = alt ? hf(videos[alt]) : "";
 
   // warm the local cache so switching beats doesn't wait for a download (the app caches Higgsfield clips on first fetch)
   const allKey = Object.values(videos).join("|");

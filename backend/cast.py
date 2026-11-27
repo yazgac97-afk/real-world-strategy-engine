@@ -170,7 +170,8 @@ def apply_to_scenario(sc, cast_id=None, place_id=None):
 # ---------------------------------------------------------------- scene videos (Bandersnatch-style)
 # Per-scenario clips made in Higgsfield for one character in one place. Keys are "beats" the simulation picks from the
 # character's state each turn: default, neutral, listening, talking, smile, laugh, thinking, closed, back_to_book, yes.
-SCENE_BEATS = ["default", "neutral", "listening", "talking", "smile", "laugh", "thinking", "closed", "back_to_book", "yes"]
+SCENE_BEATS = ["default", "neutral", "listening", "talking", "smile", "laugh", "thinking", "closed", "back_to_book", "yes",
+               "talking_2", "listening_2", "smile_2", "closed_2"]   # *_2 = alternate takes, alternated by the player
 _SV_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scene_videos.json")
 
 
