@@ -58,9 +58,12 @@ jobs:
           try { Invoke-RestMethod http://127.0.0.1:8765/api/status -TimeoutSec 2 | Out-Null } catch { $alive = $false }
           if ($alive) { throw "engine still running after the window closed" } else { "engine stopped" }
           if (Test-Path "$env:RUNNER_TEMP\rwse2\logs\desktop.log") { Get-Content "$env:RUNNER_TEMP\rwse2\logs\desktop.log" -Tail 15 }
+      # The release below is the real delivery; a full artifact quota must not block it.
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: StratejiMotoru-windows
+          retention-days: 3
           path: desktop/dist/StratejiMotoru.exe
       - name: Publish release
         env:
